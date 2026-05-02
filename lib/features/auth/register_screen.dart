@@ -73,8 +73,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 // ── Back button ────────────────────────────────────────
                 GestureDetector(
                   onTap: () => context.pop(),
-                  child: const Icon(Icons.arrow_back_rounded,
-                      color: Color(0xFF0D0D0D)),
+                  child: const Icon(
+                    Icons.arrow_back_rounded,
+                    color: Color(0xFF0D0D0D),
+                  ),
                 ),
 
                 const SizedBox(height: 28),
@@ -129,8 +131,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   prefixIcon: Icons.alternate_email_rounded,
                   keyboardType: TextInputType.emailAddress,
                   validator: (v) {
-                    if (v == null || v.trim().isEmpty) return 'Email is required';
-                    if (!v.contains('@')) return 'Enter a valid email';
+                    if (v == null || v.trim().isEmpty) {
+                      return 'Email is required';
+                    }
+                    if (!v.contains('@')) {
+                      return 'Enter a valid email';
+                    }
                     return null;
                   },
                 ),
@@ -186,8 +192,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   // Cross-field validation: must match the first password field.
                   validator: (v) {
-                    if (v == null || v.isEmpty) return 'Please confirm your password';
-                    if (v != _passwordController.text) return 'Passwords do not match';
+                    if (v == null || v.isEmpty) {
+                      return 'Please confirm your password';
+                    }
+                    if (v != _passwordController.text) {
+                      return 'Passwords do not match';
+                    }
                     return null;
                   },
                 ),
@@ -294,8 +304,10 @@ class _AuthTextField extends StatelessWidget {
         suffixIcon: suffixIcon,
         filled: true,
         fillColor: Colors.white,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 18,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(50),
           borderSide: BorderSide.none,
