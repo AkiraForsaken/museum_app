@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../features/home/home_screen.dart';
+import '../features/artifact/artifact_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/map/map_screen.dart';
 import '../features/room/room_screen.dart';
@@ -23,7 +24,8 @@ final router = GoRouter(
     final isPublicRoute =
         state.matchedLocation == '/' ||
         state.matchedLocation == '/map' ||
-        state.matchedLocation.startsWith('/rooms/');
+        state.matchedLocation.startsWith('/rooms/') ||
+        state.matchedLocation.startsWith('/artifacts/');
 
     if (!loggedIn && !isAuthRoute && !isPublicRoute) return '/login';
     if (loggedIn && isAuthRoute) return '/';
@@ -42,6 +44,11 @@ final router = GoRouter(
       path: '/rooms/:id',
       builder: (context, state) =>
           RoomScreen(roomId: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/artifacts/:id',
+      builder: (context, state) =>
+          ArtifactScreen(artifactId: state.pathParameters['id']!),
     ),
     GoRoute(path: '/scan', builder: (context, state) => const ScanScreen()),
     GoRoute(

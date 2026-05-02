@@ -1,0 +1,203 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../models/artifact.dart';
+import '../../providers/museum_providers.dart';
+import '../../theme/app_colors.dart';
+import '../../theme/app_text_styles.dart';
+import '../../widgets/audio_player_card.dart';
+import '../../widgets/bottom_nav_bar.dart';
+import '../../widgets/floating_scaffold.dart';
+import '../../widgets/info_chip.dart';
+import 'widgets/artifact_hero.dart';
+import 'widgets/artifact_meta_row.dart';
+import 'widgets/expandable_section.dart';
+import 'widgets/related_artifacts_strip.dart';
+
+class ArtifactScreen extends ConsumerWidget {
+  const ArtifactScreen({super.key, required this.artifactId});
+
+  final String artifactId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final artifactAsync = ref.watch(artifactByIdProvider(artifactId));
+
+    return FloatingScaffold(
+      activeTab: NavTab.map,
+      backgroundColor: AppColors.surface,
+      extendBodyBehindAppBar: true,
+      body: artifactAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => _ErrorState(
+          onRetry: () => ref.invalidate(artifactByIdProvider(artifactId)),
+        ),
+        data: (artifact) => _ArtifactContent(artifact: artifact),
+      ),
+    );
+  }
+}
+
+class _ArtifactContent extends ConsumerWidget {
+  const _ArtifactContent({required this.artifact});
+
+  final Artifact artifact;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return ListView(
+      padding: EdgeInsets.zero,
+      children: [
+        ArtifactHero(imageUrl: artifact.heroImageUrl),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                artifact.name,
+                style: AppText.pageTitle.copyWith(
+                  fontSize: 36,
+                  fontWeight: FontWeight.w800,
+                  height: 1.15,
+                  letterSpacing: -0.9,
+                  color: const Color(0xFF2C2F33),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final tag in artifact.tags)
+                    InfoChip(label: tag, variant: InfoChipVariant.outlined),
+                ],
+              ),
+              const SizedBox(height: 16),
+              _Quote(
+                text:
+                    '"Not all those who wander are lost, but for those who '
+                    'seek the stars, this needle was the only truth."',
+              ),
+              const SizedBox(height: 32),
+              ArtifactMetaRow(
+                origin: artifact.origin,
+                materials: artifact.materials,
+              ),
+              const SizedBox(height: 32),
+              AudioPlayerCard(
+                duration: artifact.audioDuration,
+                onPressed: () =>
+                    debugPrint('[artifact] play audio: ${artifact.audioUrl}'),
+              ),
+              const SizedBox(height: 32),
+              ExpandableSection(
+                title: 'Artifact Description',
+                body: artifact.description,
+                initiallyExpanded: true,
+              ),
+              const SizedBox(height: 8),
+              ExpandableSection(
+                title: 'Historical Significance',
+                body: artifact.historicalSignificance,
+              ),
+              const SizedBox(height: 40),
+              Text(
+                'Related Artifacts',
+                style: AppText.sectionHeader.copyWith(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.6,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        _RelatedSection(artifact: artifact),
+        const SizedBox(height: 24),
+      ],
+    );
+  }
+}
+
+class _RelatedSection extends ConsumerWidget {
+  const _RelatedSection({required this.artifact});
+
+  final Artifact artifact;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (artifact.relatedArtifactIds.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final repo = ref.watch(museumRepositoryProvider);
+    return FutureBuilder<List<Artifact>>(
+      future: Future.wait(
+        artifact.relatedArtifactIds.map(repo.getArtifactById),
+      ),
+      builder: (context, snapshot) {
+        if (!snapshot.hasData) {
+          return const SizedBox(height: 240);
+        }
+        return RelatedArtifactsStrip(
+          artifacts: snapshot.data!,
+          onArtifactTap: (id) => context.pushReplacement('/artifacts/$id'),
+        );
+      },
+    );
+  }
+}
+
+class _Quote extends StatelessWidget {
+  const _Quote({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 4, 0, 4),
+      decoration: const BoxDecoration(
+        border: Border(
+          left: BorderSide(color: Color(0xFF7C9CFF), width: 2),
+        ),
+      ),
+      child: Text(
+        text,
+        style: AppText.body.copyWith(
+          fontSize: 16,
+          height: 1.6,
+          color: AppColors.inkSoft,
+        ),
+      ),
+    );
+  }
+}
+
+class _ErrorState extends StatelessWidget {
+  const _ErrorState({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Could not load artifact',
+              style: AppText.subheader.copyWith(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton(onPressed: onRetry, child: const Text('Retry')),
+          ],
+        ),
+      ),
+    );
+  }
+}
