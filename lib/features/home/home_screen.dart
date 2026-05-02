@@ -88,6 +88,16 @@ class HomeScreen extends StatelessWidget {
 
                   const SizedBox(height: 16),
 
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton(
+                      onPressed: () => context.go('/rooms/room-universe-stars'),
+                      child: const Text('Explore Universe Room'),
+                    ),
+                  ),
+
+                  const SizedBox(height: 16),
+
                   // "See how it works" link
                   GestureDetector(
                     onTap: () {},

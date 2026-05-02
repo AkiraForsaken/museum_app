@@ -21,6 +21,11 @@ final artifactByIdProvider = FutureProvider.family<Artifact, String>(
   (ref, id) => ref.watch(museumRepositoryProvider).getArtifactById(id),
 );
 
+final artifactsByRoomProvider = FutureProvider.family<List<Artifact>, String>(
+  (ref, roomId) =>
+      ref.watch(museumRepositoryProvider).getArtifactsByRoom(roomId),
+);
+
 final availableQuestsProvider = FutureProvider<List<Quest>>(
   (ref) => ref.watch(museumRepositoryProvider).getAvailableQuests(),
 );

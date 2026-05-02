@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../theme/app_colors.dart';
+
 /// Which tab is currently active.
 /// The integer value maps directly to the tab's position (0-based).
 enum NavTab { home, map, scan, profile }
 
+/// Floating pill nav bar. Mount via [FloatingScaffold] — it positions this
+/// widget with side padding + safe-area handling. Don't pass it to
+/// `Scaffold.bottomNavigationBar`; that flattens it against the bottom edge.
 class BottomNavBar extends StatelessWidget {
   /// Pass the tab that belongs to the current screen so it gets highlighted.
   final NavTab activeTab;
@@ -13,33 +18,58 @@ class BottomNavBar extends StatelessWidget {
 
   // Central list of tab definitions — add/remove tabs here only.
   static const List<_TabData> _tabs = [
-    _TabData(tab: NavTab.home, icon: Icons.home_rounded, label: 'HOME', route: '/'),
-    _TabData(tab: NavTab.map, icon: Icons.map_outlined, label: 'MAP', route: '/map'),
-    _TabData(tab: NavTab.scan, icon: Icons.qr_code_scanner_rounded, label: 'SCAN', route: '/scan'),
-    _TabData(tab: NavTab.profile, icon: Icons.person_outline_rounded, label: 'PROFILE', route: '/profile'),
+    _TabData(
+      tab: NavTab.home,
+      icon: Icons.home_rounded,
+      label: 'HOME',
+      route: '/',
+    ),
+    _TabData(
+      tab: NavTab.map,
+      icon: Icons.map_outlined,
+      label: 'MAP',
+      route: '/map',
+    ),
+    _TabData(
+      tab: NavTab.scan,
+      icon: Icons.qr_code_scanner_rounded,
+      label: 'SCAN',
+      route: '/scan',
+    ),
+    _TabData(
+      tab: NavTab.profile,
+      icon: Icons.person_outline_rounded,
+      label: 'PROFILE',
+      route: '/profile',
+    ),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFEEEEEE))),
-      ),
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: _tabs
-                .map((tab) => _NavItem(
-                      data: tab,
-                      isActive: activeTab == tab.tab,
-                      onTap: () => _onTap(context, tab),
-                    ))
-                .toList(),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x14000000),
+            blurRadius: 24,
+            offset: Offset(0, 8),
           ),
-        ),
+        ],
+      ),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: _tabs
+            .map(
+              (tab) => _NavItem(
+                data: tab,
+                isActive: activeTab == tab.tab,
+                onTap: () => _onTap(context, tab),
+              ),
+            )
+            .toList(),
       ),
     );
   }
@@ -80,12 +110,9 @@ class _NavItem extends StatelessWidget {
     required this.onTap,
   });
 
-  static const _blue = Color(0xFF1A56F0);
-  static const _grey = Color(0xFFAAAAAA);
-
   @override
   Widget build(BuildContext context) {
-    final color = isActive ? _blue : _grey;
+    final color = isActive ? AppColors.brand : AppColors.inkMuted;
 
     return GestureDetector(
       onTap: onTap,
@@ -98,10 +125,10 @@ class _NavItem extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: const BoxDecoration(
-                color: _blue,
+                color: AppColors.brand,
                 shape: BoxShape.circle,
               ),
-              child: Icon(data.icon, color: Colors.white, size: 22),
+              child: Icon(data.icon, color: AppColors.surface, size: 22),
             )
           else
             Icon(data.icon, color: color, size: 22),
