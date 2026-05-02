@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../widgets/bottom_nav_bar.dart';
+import '../../widgets/floating_scaffold.dart';
+
 class RewardsScreen extends StatefulWidget {
   const RewardsScreen({super.key});
 
@@ -8,16 +11,16 @@ class RewardsScreen extends StatefulWidget {
 }
 
 class _RewardsScreenState extends State<RewardsScreen> {
-  int _currentIndex = 0;
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    // Rewards screen lives under the Profile tab in the IA today; revisit
+    // when a dedicated Rewards entry is added.
+    return FloatingScaffold(
+      activeTab: NavTab.profile,
       appBar: AppBar(
         title: const Text("Museum App"),
         centerTitle: true,
       ),
-
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
@@ -71,19 +74,6 @@ class _RewardsScreenState extends State<RewardsScreen> {
         ),
       ),
 
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() => _currentIndex = index);
-        },
-        type: BottomNavigationBarType.fixed,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-          BottomNavigationBarItem(icon: Icon(Icons.map), label: "Map"),
-          BottomNavigationBarItem(icon: Icon(Icons.qr_code_scanner), label: "Scan"),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
-        ],
-      ),
     );
   }
 
