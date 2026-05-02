@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../theme/app_colors.dart';
+import '../../theme/app_text_styles.dart';
 import '../../widgets/bottom_nav_bar.dart';
+import '../../widgets/floating_scaffold.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      // ── Bottom Navigation Bar ──────────────────────────────────────────
-      bottomNavigationBar: const BottomNavBar(activeTab: NavTab.home,),
+    return FloatingScaffold(
+      backgroundColor: AppColors.surface,
+      activeTab: NavTab.home,
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -25,15 +28,14 @@ class HomeScreen extends StatelessWidget {
                   const SizedBox(height: 32),
 
                   // Title
-                  const Text(
+                  Text(
                     'HCMUT MUSEUM\nCOMPANION',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: AppText.pageTitle.copyWith(
                       fontSize: 30,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w800,
                       letterSpacing: -0.5,
                       height: 1.15,
-                      color: Color(0xFF0D0D0D),
                     ),
                   ),
 
@@ -64,8 +66,8 @@ class HomeScreen extends StatelessWidget {
                     child: ElevatedButton(
                       onPressed: () => context.go('/scan'),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF1A56F0),
-                        foregroundColor: Colors.white,
+                        backgroundColor: AppColors.brand,
+                        foregroundColor: AppColors.surface,
                         padding: const EdgeInsets.symmetric(vertical: 18),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(50),
@@ -94,14 +96,14 @@ class HomeScreen extends StatelessWidget {
                       children: const [
                         Icon(
                           Icons.play_circle_outline_rounded,
-                          color: Color(0xFF1A56F0),
+                          color: AppColors.brand,
                           size: 20,
                         ),
                         SizedBox(width: 6),
                         Text(
                           'SEE HOW IT WORKS',
                           style: TextStyle(
-                            color: Color(0xFF1A56F0),
+                            color: AppColors.brand,
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.8,
@@ -118,7 +120,7 @@ class HomeScreen extends StatelessWidget {
                     'MUSEUM DIGITAL CONCIERGE V2.0',
                     style: TextStyle(
                       fontSize: 10,
-                      color: Color(0xFFB0B0B0),
+                      color: AppColors.inkMuted,
                       letterSpacing: 1.5,
                       fontWeight: FontWeight.w500,
                     ),
@@ -189,7 +191,7 @@ class _HeroSection extends StatelessWidget {
             child: const Center(
               child: Icon(
                 Icons.museum_rounded,
-                color: Color(0xFF1A56F0),
+                color: AppColors.brand,
                 size: 32,
               ),
             ),
@@ -219,7 +221,7 @@ class _FeatureCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
       decoration: BoxDecoration(
-        color: const Color(0xFFF4F6FB),
+        color: AppColors.surfaceAlt,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -229,10 +231,10 @@ class _FeatureCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: const Color(0xFFDEE8FF),
+              color: AppColors.chipBg,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(icon, color: const Color(0xFF1A56F0), size: 22),
+            child: Icon(icon, color: AppColors.brand, size: 22),
           ),
 
           const SizedBox(width: 14),
@@ -244,18 +246,18 @@ class _FeatureCard extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: AppText.button.copyWith(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF0D0D0D),
+                    color: AppColors.ink,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   description,
-                  style: const TextStyle(
+                  style: AppText.secondary.copyWith(
                     fontSize: 13,
-                    color: Color(0xFF6B7280),
+                    color: AppColors.inkSoft,
                     height: 1.4,
                   ),
                 ),
