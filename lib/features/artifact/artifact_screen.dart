@@ -86,11 +86,7 @@ class _ArtifactContent extends ConsumerWidget {
                 materials: artifact.materials,
               ),
               const SizedBox(height: 32),
-              AudioPlayerCard(
-                duration: artifact.audioDuration,
-                onPressed: () =>
-                    debugPrint('[artifact] play audio: ${artifact.audioUrl}'),
-              ),
+              AudioPlayerCard(fallbackDuration: artifact.audioDuration),
               const SizedBox(height: 32),
               ExpandableSection(
                 title: 'Artifact Description',
@@ -102,6 +98,8 @@ class _ArtifactContent extends ConsumerWidget {
                 title: 'Historical Significance',
                 body: artifact.historicalSignificance,
               ),
+              const SizedBox(height: 24),
+              _MarkAsDiscovered(artifactId: artifact.id),
               const SizedBox(height: 40),
               Text(
                 'Related Artifacts',
@@ -170,6 +168,41 @@ class _Quote extends StatelessWidget {
           fontSize: 16,
           height: 1.6,
           color: AppColors.inkSoft,
+        ),
+      ),
+    );
+  }
+}
+
+class _MarkAsDiscovered extends ConsumerWidget {
+  const _MarkAsDiscovered({required this.artifactId});
+
+  final String artifactId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final active = ref.watch(activeQuestProvider).value;
+    if (active == null || active.targetArtifactId != artifactId) {
+      return const SizedBox.shrink();
+    }
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton.icon(
+        onPressed: () => context.go('/quests/${active.id}/complete'),
+        icon: const Icon(Icons.task_alt_rounded, size: 18),
+        label: const Text('Mark as Discovered'),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.success,
+          foregroundColor: AppColors.surface,
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(999),
+          ),
+          elevation: 0,
+          textStyle: AppText.subheader.copyWith(
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
     );

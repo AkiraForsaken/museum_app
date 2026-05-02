@@ -60,11 +60,11 @@ class HomeScreen extends StatelessWidget {
 
                   const SizedBox(height: 36),
 
-                  // Start Experience Button
+                  // Start Game Mode
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () => context.go('/scan'),
+                      onPressed: () => context.go('/quests'),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.brand,
                         foregroundColor: AppColors.surface,
@@ -75,7 +75,7 @@ class HomeScreen extends StatelessWidget {
                         elevation: 0,
                       ),
                       child: const Text(
-                        'Start Experience',
+                        'Start Game Mode',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 16,
@@ -91,8 +91,20 @@ class HomeScreen extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton(
-                      onPressed: () => context.go('/rooms/room-universe-stars'),
-                      child: const Text('Explore Universe Room'),
+                      onPressed: () => context.go('/map'),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 18),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(50),
+                        ),
+                      ),
+                      child: const Text(
+                        'Free Exploration',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
                   ),
 

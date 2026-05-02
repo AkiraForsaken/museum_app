@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/museum_repository.dart';
 import '../models/artifact.dart';
 import '../models/quest.dart';
+import '../models/quest_completion.dart';
 import '../models/room.dart';
 
 final museumRepositoryProvider = Provider<MuseumRepository>(
@@ -30,6 +31,35 @@ final availableQuestsProvider = FutureProvider<List<Quest>>(
   (ref) => ref.watch(museumRepositoryProvider).getAvailableQuests(),
 );
 
+final questByIdProvider = FutureProvider.family<Quest, String>(
+  (ref, id) => ref.watch(museumRepositoryProvider).getQuestById(id),
+);
+
 final activeQuestProvider = FutureProvider<Quest?>(
   (ref) => ref.watch(museumRepositoryProvider).getActiveQuest(),
 );
+
+/// Action: accept a quest. Invalidates [activeQuestProvider] +
+/// [availableQuestsProvider] so any listening UI re-fetches.
+final acceptQuestProvider =
+    Provider<Future<void> Function(String questId)>((ref) {
+      return (questId) async {
+        await ref.read(museumRepositoryProvider).acceptQuest(questId);
+        ref.invalidate(activeQuestProvider);
+        ref.invalidate(availableQuestsProvider);
+        ref.invalidate(questByIdProvider(questId));
+      };
+    });
+
+/// Action: complete a quest and return the resulting [QuestCompletion].
+final completeQuestActionProvider =
+    Provider<Future<QuestCompletion> Function(String questId)>((ref) {
+      return (questId) async {
+        final completion =
+            await ref.read(museumRepositoryProvider).completeQuest(questId);
+        ref.invalidate(activeQuestProvider);
+        ref.invalidate(availableQuestsProvider);
+        ref.invalidate(questByIdProvider(questId));
+        return completion;
+      };
+    });

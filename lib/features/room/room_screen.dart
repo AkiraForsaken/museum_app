@@ -94,16 +94,12 @@ class _RoomContent extends StatelessWidget {
             const SizedBox(height: 28),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Row(
+              child: Column(
                 children: [
-                  Expanded(
-                    child: AudioPlayerCard(
-                      duration: const Duration(minutes: 3, seconds: 45),
-                      onPressed: () {},
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
+                  const AudioPlayerCard(),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
                     child: OutlinedButton(
                       onPressed: () {},
                       style: OutlinedButton.styleFrom(
@@ -123,18 +119,14 @@ class _RoomContent extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Flexible(
-                            child: Text(
-                              'Continue\nExploring',
-                              textAlign: TextAlign.center,
-                              style: AppText.button.copyWith(
-                                color: AppColors.brand,
-                                fontWeight: FontWeight.w700,
-                                height: 1.45,
-                              ),
+                          Text(
+                            'Continue Exploring',
+                            style: AppText.button.copyWith(
+                              color: AppColors.brand,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
-                          const SizedBox(width: 12),
+                          const SizedBox(width: 8),
                           const Icon(Icons.arrow_forward_rounded, size: 16),
                         ],
                       ),

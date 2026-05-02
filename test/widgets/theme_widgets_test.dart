@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:museum_app/theme/app_colors.dart';
 import 'package:museum_app/theme/app_theme.dart';
@@ -48,34 +49,30 @@ void main() {
   testWidgets('shared informational widgets render expected copy', (
     tester,
   ) async {
-    var tapCount = 0;
-
     await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.light,
-        home: Scaffold(
-          body: Column(
-            children: [
-              const SectionHeader(
-                title: 'Overview of the Room',
-                eyebrow: 'Featured Section',
-              ),
-              AudioPlayerCard(
-                duration: const Duration(minutes: 3, seconds: 45),
-                onPressed: () {
-                  tapCount += 1;
-                },
-              ),
-              const TipCard(
-                body:
-                    'Look through the eyepiece at exactly 2 PM to see the '
-                    'simulated constellation alignment.',
-              ),
-              const TipCard(
-                variant: TipCardVariant.didYouKnow,
-                body: 'The earliest steam engine designs were centuries early.',
-              ),
-            ],
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.light,
+          home: const Scaffold(
+            body: Column(
+              children: [
+                SectionHeader(
+                  title: 'Overview of the Room',
+                  eyebrow: 'Featured Section',
+                ),
+                AudioPlayerCard(),
+                TipCard(
+                  body:
+                      'Look through the eyepiece at exactly 2 PM to see the '
+                      'simulated constellation alignment.',
+                ),
+                TipCard(
+                  variant: TipCardVariant.didYouKnow,
+                  body:
+                      'The earliest steam engine designs were centuries early.',
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -84,13 +81,7 @@ void main() {
     expect(find.text('FEATURED SECTION'), findsOneWidget);
     expect(find.text('Overview of the Room'), findsOneWidget);
     expect(find.text('Audio Guide'), findsOneWidget);
-    expect(find.text('03:45'), findsOneWidget);
     expect(find.text('EXPLORER\'S TIP'), findsOneWidget);
     expect(find.text('DID YOU KNOW?'), findsOneWidget);
-
-    await tester.tap(find.text('Audio Guide'));
-    await tester.pump();
-
-    expect(tapCount, 1);
   });
 }

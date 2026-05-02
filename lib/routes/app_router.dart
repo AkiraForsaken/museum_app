@@ -1,14 +1,17 @@
 import 'package:go_router/go_router.dart';
 
-import '../features/home/home_screen.dart';
 import '../features/artifact/artifact_screen.dart';
 import '../features/auth/login_screen.dart';
-import '../features/map/map_screen.dart';
-import '../features/room/room_screen.dart';
 import '../features/auth/register_screen.dart';
+import '../features/home/home_screen.dart';
+import '../features/map/map_screen.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/quest/quest_list_screen.dart';
+import '../features/quest/quest_screen.dart';
 import '../features/rewards/rewards_screen.dart';
+import '../features/room/room_screen.dart';
 import '../features/scan/scan_screen.dart';
+import '../features/task_summary/task_summary_screen.dart';
 import '../services/auth_service.dart';
 
 final _authNotifier = AuthChangeNotifier();
@@ -18,14 +21,15 @@ final router = GoRouter(
   refreshListenable: _authNotifier,
   redirect: (context, state) {
     final loggedIn = AuthService.currentUser != null;
-    final isAuthRoute =
-        state.matchedLocation == '/login' ||
-        state.matchedLocation == '/register';
+    final loc = state.matchedLocation;
+    final isAuthRoute = loc == '/login' || loc == '/register';
     final isPublicRoute =
-        state.matchedLocation == '/' ||
-        state.matchedLocation == '/map' ||
-        state.matchedLocation.startsWith('/rooms/') ||
-        state.matchedLocation.startsWith('/artifacts/');
+        loc == '/' ||
+        loc == '/map' ||
+        loc == '/quests' ||
+        loc.startsWith('/quests/') ||
+        loc.startsWith('/rooms/') ||
+        loc.startsWith('/artifacts/');
 
     if (!loggedIn && !isAuthRoute && !isPublicRoute) return '/login';
     if (loggedIn && isAuthRoute) return '/';
@@ -38,7 +42,6 @@ final router = GoRouter(
       path: '/register',
       builder: (context, state) => const RegisterScreen(),
     ),
-    // GoRoute(path: '/selection', builder: (context, state) => const SelectionScreen()),
     GoRoute(path: '/map', builder: (context, state) => const MapScreen()),
     GoRoute(
       path: '/rooms/:id',
@@ -50,6 +53,20 @@ final router = GoRouter(
       builder: (context, state) =>
           ArtifactScreen(artifactId: state.pathParameters['id']!),
     ),
+    GoRoute(
+      path: '/quests',
+      builder: (context, state) => const QuestListScreen(),
+    ),
+    GoRoute(
+      path: '/quests/:id',
+      builder: (context, state) =>
+          QuestScreen(questId: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/quests/:id/complete',
+      builder: (context, state) =>
+          TaskSummaryScreen(questId: state.pathParameters['id']!),
+    ),
     GoRoute(path: '/scan', builder: (context, state) => const ScanScreen()),
     GoRoute(
       path: '/rewards',
@@ -59,8 +76,5 @@ final router = GoRouter(
       path: '/profile',
       builder: (context, state) => const ProfileScreen(),
     ),
-    // ── Task flow ───────────────────────────────────────────────────────
-    // GoRoute(path: '/current-task', builder: (context, state) => const TaskScreen()),
-    // GoRoute(path: '/task-summary', builder: (context, state) => const TaskSummaryScreen()),
   ],
 );
