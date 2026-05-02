@@ -42,9 +42,9 @@ class PrimaryButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundColor,
           // Slightly muted when disabled.
-          disabledBackgroundColor: backgroundColor.withOpacity(0.6),
+          disabledBackgroundColor: backgroundColor.withValues(alpha: 0.6),
           foregroundColor: foregroundColor,
-          disabledForegroundColor: foregroundColor.withOpacity(0.8),
+          disabledForegroundColor: foregroundColor.withValues(alpha: 0.8),
           padding: const EdgeInsets.symmetric(vertical: 18),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(50),
