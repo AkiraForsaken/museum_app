@@ -37,8 +37,17 @@ class InMemoryMuseumRepository implements MuseumRepository {
   @override
   Future<void> acceptQuest(String questId) async {
     final quest = _requireQuest(questId);
+
+    // If another quest was active, send it back to "available" so the user
+    // can switch missions freely without dead-locking.
     if (_activeQuestId != null && _activeQuestId != questId) {
-      throw StateError('Another quest is already active.');
+      final prev = _quests[_activeQuestId];
+      if (prev != null && prev.status == QuestStatus.inProgress) {
+        _quests[_activeQuestId!] = prev.copyWith(
+          status: QuestStatus.available,
+          progress: 0,
+        );
+      }
     }
 
     _activeQuestId = questId;
