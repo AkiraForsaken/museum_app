@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/artifact/artifact_screen.dart';
 import '../features/auth/login_screen.dart';
+import '../features/challenge/challenge_screen.dart';
 import '../features/auth/register_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/map/map_screen.dart';
@@ -59,6 +60,11 @@ final router = GoRouter(
       path: '/artifacts/:id',
       builder: (context, state) =>
           ArtifactScreen(artifactId: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/challenges/:artifactId',
+      builder: (context, state) =>
+          ChallengeScreen(artifactId: state.pathParameters['artifactId']!),
     ),
     GoRoute(
       path: '/quests',

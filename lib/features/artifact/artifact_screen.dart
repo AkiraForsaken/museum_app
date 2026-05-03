@@ -99,6 +99,8 @@ class _ArtifactContent extends ConsumerWidget {
                 body: artifact.historicalSignificance,
               ),
               const SizedBox(height: 24),
+              _TakeChallengeButton(artifactId: artifact.id),
+              const SizedBox(height: 16),
               _MarkAsDiscovered(artifactId: artifact.id),
               const SizedBox(height: 40),
               Text(
@@ -116,6 +118,41 @@ class _ArtifactContent extends ConsumerWidget {
         _RelatedSection(artifact: artifact),
         const SizedBox(height: 24),
       ],
+    );
+  }
+}
+
+class _TakeChallengeButton extends ConsumerWidget {
+  const _TakeChallengeButton({required this.artifactId});
+
+  final String artifactId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final challengeAsync = ref.watch(challengeForArtifactProvider(artifactId));
+
+    return challengeAsync.when(
+      loading: () => const SizedBox.shrink(),
+      error: (_, _) => const SizedBox.shrink(),
+      data: (challenge) {
+        if (challenge == null) return const SizedBox.shrink();
+        return SizedBox(
+          width: double.infinity,
+          child: ElevatedButton.icon(
+            onPressed: () => context.push('/challenges/$artifactId'),
+            icon: const Icon(Icons.quiz_outlined, size: 18),
+            label: const Text('Take Challenge'),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.brand,
+              foregroundColor: AppColors.surface,
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(999),
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
