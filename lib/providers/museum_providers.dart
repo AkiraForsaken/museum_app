@@ -73,6 +73,20 @@ class SelectedFloorNotifier extends Notifier<int> {
   }
 }
 
+final rewardFilterProvider =
+    NotifierProvider<RewardFilterNotifier, RewardType?>(
+      RewardFilterNotifier.new,
+    );
+
+class RewardFilterNotifier extends Notifier<RewardType?> {
+  @override
+  RewardType? build() => null;
+
+  void setFilter(RewardType? value) {
+    state = value;
+  }
+}
+
 /// Action: accept a quest. Invalidates [activeQuestProvider] +
 /// [availableQuestsProvider] so any listening UI re-fetches.
 final acceptQuestProvider = Provider<Future<void> Function(String questId)>((
