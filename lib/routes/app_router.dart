@@ -12,6 +12,8 @@ import '../features/quest/quest_screen.dart';
 import '../features/rewards/rewards_screen.dart';
 import '../features/room/room_screen.dart';
 import '../features/scan/scan_screen.dart';
+import '../features/scan/scan_artifact_screen.dart';
+import '../features/scan/scan_room_screen.dart';
 import '../features/task_summary/task_summary_screen.dart';
 import '../services/auth_service.dart';
 
@@ -73,6 +75,16 @@ final router = GoRouter(
           TaskSummaryScreen(questId: state.pathParameters['id']!),
     ),
     GoRoute(path: '/scan', builder: (context, state) => const ScanScreen()),
+    GoRoute(
+      path: '/scan/room/:id',
+      builder: (context, state) =>
+          ScanRoomScreen(roomId: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/scan/artifact/:id',
+      builder: (context, state) =>
+          ScanArtifactScreen(artifactId: state.pathParameters['id']!),
+    ),
     GoRoute(
       path: '/rewards',
       builder: (context, state) => const RewardsScreen(),
