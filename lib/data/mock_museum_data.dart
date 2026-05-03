@@ -262,7 +262,7 @@ class MockMuseumData {
           'have resurfaced. Reassemble the blueprint trail and uncover the '
           'inventors who quietly shaped the age of exploration.',
       targetRoomId: 'room-royal-academy-archives',
-      targetArtifactId: 'artifact-marine-chronometer',
+      targetArtifactId: 'artifact-brass-compass',
       targetLocationLabel: 'Royal Academy Archives (Floor 2)',
       entryHint: 'Inspect the navigation drawers for hidden blueprint seals',
       rewardPoints: 500,
