@@ -43,6 +43,10 @@ final activeQuestProvider = FutureProvider<Quest?>(
   (ref) => ref.watch(museumRepositoryProvider).getActiveQuest(),
 );
 
+final selectedFloorProvider = NotifierProvider<SelectedFloorNotifier, int>(
+  SelectedFloorNotifier.new,
+);
+
 final currentUserProvider = FutureProvider<UserProfile>(
   (ref) => ref.watch(museumRepositoryProvider).getCurrentUser(),
 );
@@ -59,6 +63,15 @@ final challengeForArtifactProvider = FutureProvider.family<Challenge?, String>(
   (ref, artifactId) =>
       ref.watch(museumRepositoryProvider).getChallengeForArtifact(artifactId),
 );
+
+class SelectedFloorNotifier extends Notifier<int> {
+  @override
+  int build() => 2;
+
+  void select(int floor) {
+    state = floor;
+  }
+}
 
 /// Action: accept a quest. Invalidates [activeQuestProvider] +
 /// [availableQuestsProvider] so any listening UI re-fetches.

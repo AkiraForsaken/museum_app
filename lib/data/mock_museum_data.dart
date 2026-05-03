@@ -44,6 +44,7 @@ class MockMuseumData {
       title: 'Universe & The Stars',
       floor: 'Floor 3',
       wing: 'Wing A',
+      floorNumber: 2,
       durationMin: 45,
       category: 'POPULAR',
       heroImageUrl: universeHeroImageUrl,
@@ -60,12 +61,15 @@ class MockMuseumData {
       explorerTip:
           'Look through the eyepiece of the center telescope at exactly 2 PM '
           'to see the simulated constellation alignment!',
+      pinX: 0.6,
+      pinY: 0.4,
     ),
     Room(
       id: 'room-big-bang',
       title: 'Big Bang Room',
       floor: 'Floor 1',
       wing: 'Wing C',
+      floorNumber: 1,
       durationMin: 30,
       category: 'IMMERSIVE',
       heroImageUrl: universeHeroImageUrl,
@@ -78,12 +82,15 @@ class MockMuseumData {
       explorerTip:
           'Watch for the pulse markers near the entrance. They line up with '
           'the QR checkpoint used in Chapter 1 quests.',
+      pinX: 0.45,
+      pinY: 0.55,
     ),
     Room(
       id: 'room-royal-academy-archives',
       title: 'Royal Academy Archives',
       floor: 'Floor 2',
       wing: 'Wing B',
+      floorNumber: 2,
       durationMin: 35,
       category: 'RARE COLLECTION',
       heroImageUrl: marineChronometerImageUrl,
@@ -99,6 +106,8 @@ class MockMuseumData {
       explorerTip:
           'Blueprint drawers are labeled by discipline. Start with navigation '
           'and horology if you are hunting the hidden academy clues.',
+      pinX: 0.3,
+      pinY: 0.7,
     ),
   ];
 
