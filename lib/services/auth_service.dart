@@ -28,7 +28,12 @@ class AuthService {
     );
   }
 
-  static Future<void> signOut() => _auth.signOut();
+  static Future<void> signOut() {
+    if (_isDesktopPreview) {
+      return Future<void>.value();
+    }
+    return _auth.signOut();
+  }
 
   static User? get currentUser => _isDesktopPreview ? null : _auth.currentUser;
 
