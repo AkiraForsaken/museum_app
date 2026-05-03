@@ -69,7 +69,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
   }
 }
 
-class _RoomContent extends StatelessWidget {
+class _RoomContent extends ConsumerWidget {
   const _RoomContent({
     required this.room,
     required this.artifacts,
@@ -83,7 +83,7 @@ class _RoomContent extends StatelessWidget {
   final ValueChanged<RoomTab> onTabSelected;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.only(top: 64, bottom: 24),
@@ -98,10 +98,12 @@ class _RoomContent extends StatelessWidget {
                 children: [
                   const AudioPlayerCard(),
                   const SizedBox(height: 12),
+                  _CompleteRoomQuestButton(roomId: room.id),
+                  const SizedBox(height: 12),
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton(
-                      onPressed: () {},
+                      onPressed: () => context.go('/map'),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.brand,
                         backgroundColor: AppColors.surface,
@@ -196,6 +198,43 @@ class _RoomContent extends StatelessWidget {
         const SizedBox(height: 24),
         TipCard(body: room.explorerTip),
       ],
+    );
+  }
+}
+
+class _CompleteRoomQuestButton extends ConsumerWidget {
+  const _CompleteRoomQuestButton({required this.roomId});
+
+  final String roomId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final activeQuest = ref
+        .watch(activeQuestProvider)
+        .maybeWhen(data: (quest) => quest, orElse: () => null);
+    final shouldShow =
+        activeQuest != null &&
+        activeQuest.targetRoomId == roomId &&
+        activeQuest.targetArtifactId == null;
+
+    if (!shouldShow) return const SizedBox.shrink();
+
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton.icon(
+        onPressed: () => context.go('/quests/${activeQuest.id}/complete'),
+        icon: const Icon(Icons.task_alt_rounded, size: 18),
+        label: const Text('Complete Mission'),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.success,
+          foregroundColor: AppColors.surface,
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(999),
+          ),
+          elevation: 0,
+        ),
+      ),
     );
   }
 }
