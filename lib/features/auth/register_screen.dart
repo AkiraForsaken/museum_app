@@ -41,8 +41,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       );
 
       if (!mounted) return;
-      // After registration the notifier + router redirect will send to '/'.
-      context.go('/');
+      context.go('/select-mode');
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

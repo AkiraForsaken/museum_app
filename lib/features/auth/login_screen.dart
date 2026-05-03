@@ -44,8 +44,7 @@ class _LoginScreenState extends State<LoginScreen> {
       );
 
       if (!mounted) return;
-      // On success the GoRouter redirect will send the user to '/'.
-      context.go('/');
+      context.go('/select-mode');
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
