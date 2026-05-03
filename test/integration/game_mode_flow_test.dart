@@ -25,8 +25,7 @@ GoRouter _buildTestRouter() {
       ),
       GoRoute(
         path: '/artifacts/:id',
-        builder: (_, s) =>
-            ArtifactScreen(artifactId: s.pathParameters['id']!),
+        builder: (_, s) => ArtifactScreen(artifactId: s.pathParameters['id']!),
       ),
       GoRoute(path: '/quests', builder: (_, _) => const QuestListScreen()),
       GoRoute(
@@ -35,8 +34,7 @@ GoRouter _buildTestRouter() {
       ),
       GoRoute(
         path: '/quests/:id/complete',
-        builder: (_, s) =>
-            TaskSummaryScreen(questId: s.pathParameters['id']!),
+        builder: (_, s) => TaskSummaryScreen(questId: s.pathParameters['id']!),
       ),
       GoRoute(path: '/scan', builder: (_, _) => const ScanScreen()),
     ],

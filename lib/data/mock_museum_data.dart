@@ -1,7 +1,12 @@
 import '../models/artifact.dart';
+import '../models/badge.dart';
+import '../models/challenge.dart';
+import '../models/challenge_attempt.dart';
 import '../models/quest.dart';
 import '../models/quest_completion.dart';
+import '../models/reward_item.dart';
 import '../models/room.dart';
+import '../models/user_profile.dart';
 
 class MockMuseumData {
   static const universeHeroImageUrl =
@@ -18,6 +23,20 @@ class MockMuseumData {
       'https://www.figma.com/api/mcp/asset/2de862a6-8135-48d2-8907-e6bfd3bb5e2e';
   static const grandInventorBadgeIconUrl =
       'https://www.figma.com/api/mcp/asset/9008c6aa-9a6b-4a21-9f6a-9a1988c0a742';
+  static const alexCarterAvatarUrl =
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80';
+  static const museumCafeVoucherImageUrl =
+      'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80';
+  static const toteBagImageUrl =
+      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80';
+  static const guidedTourImageUrl =
+      'https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80';
+  static const planetariumPassImageUrl =
+      'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80';
+  static const exhibitionCatalogImageUrl =
+      'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80';
+  static const vipNightAccessImageUrl =
+      'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=80';
 
   static final List<Room> rooms = [
     Room(
@@ -253,7 +272,7 @@ class MockMuseumData {
     'quest-01': QuestCompletion(
       questId: 'quest-01',
       pointsEarned: 500,
-      totalPointsAfter: 2250,
+      totalPointsAfter: 3250,
       badgeName: 'Origin Seeker',
       badgeIconUrl: grandInventorBadgeIconUrl,
       badgeDescription:
@@ -266,7 +285,7 @@ class MockMuseumData {
     'quest-02': QuestCompletion(
       questId: 'quest-02',
       pointsEarned: 500,
-      totalPointsAfter: 2750,
+      totalPointsAfter: 3750,
       badgeName: 'Grand Inventor',
       badgeIconUrl: grandInventorBadgeIconUrl,
       badgeDescription:
@@ -278,4 +297,224 @@ class MockMuseumData {
       completedAt: DateTime(2026, 5, 2, 10, 30),
     ),
   };
+
+  static final List<Badge> badges = [
+    Badge(
+      id: 'badge-grand-inventor',
+      name: 'Grand Inventor',
+      iconUrl: grandInventorBadgeIconUrl,
+      description:
+          'Awarded for uncovering the hidden blueprint trail inside the archives.',
+      earned: true,
+      earnedAt: DateTime(2026, 4, 28, 14, 30),
+    ),
+    Badge(
+      id: 'badge-star-navigator',
+      name: 'Star Navigator',
+      iconUrl: grandInventorBadgeIconUrl,
+      description:
+          'Collected by successfully mapping celestial routes across the museum.',
+      earned: true,
+      earnedAt: DateTime(2026, 4, 17, 16, 0),
+    ),
+    Badge(
+      id: 'badge-time-traveler',
+      name: 'Time Traveler',
+      iconUrl: grandInventorBadgeIconUrl,
+      description:
+          'Unlocked after maintaining a discovery streak across multiple visits.',
+      earned: true,
+      earnedAt: DateTime(2026, 4, 30, 9, 45),
+    ),
+    Badge(
+      id: 'badge-cosmic-cartographer',
+      name: 'Cosmic Cartographer',
+      iconUrl: grandInventorBadgeIconUrl,
+      description:
+          'Reserved for explorers who chart every room pin on the museum map.',
+      earned: false,
+      earnedAt: null,
+    ),
+  ];
+
+  static final List<RewardItem> rewards = [
+    RewardItem(
+      id: 'reward-museum-cafe-voucher',
+      name: 'Museum Cafe Voucher',
+      type: RewardType.discount,
+      costPoints: 200,
+      imageUrl: museumCafeVoucherImageUrl,
+      description: 'Enjoy a handcrafted drink or pastry at the museum cafe.',
+      expiryLabel: 'Valid 30 days',
+    ),
+    RewardItem(
+      id: 'reward-tote-bag',
+      name: 'Tote Bag',
+      type: RewardType.merchandise,
+      costPoints: 450,
+      imageUrl: toteBagImageUrl,
+      description: 'Canvas museum tote with limited-edition astronomy print.',
+      expiryLabel: null,
+    ),
+    RewardItem(
+      id: 'reward-guided-tour',
+      name: 'Guided Tour',
+      type: RewardType.experience,
+      costPoints: 1200,
+      imageUrl: guidedTourImageUrl,
+      description:
+          'Join a curator-led walk through featured science galleries.',
+      expiryLabel: 'Weekend slots',
+    ),
+    RewardItem(
+      id: 'reward-planetarium-pass',
+      name: 'Planetarium Pass',
+      type: RewardType.experience,
+      costPoints: 800,
+      imageUrl: planetariumPassImageUrl,
+      description:
+          'Redeem one immersive planetarium session with premium seating.',
+      expiryLabel: 'Use this month',
+    ),
+    RewardItem(
+      id: 'reward-exhibition-catalog',
+      name: 'Exhibition Catalog',
+      type: RewardType.merchandise,
+      costPoints: 300,
+      imageUrl: exhibitionCatalogImageUrl,
+      description: 'Printed companion catalog featuring current exhibitions.',
+      expiryLabel: null,
+    ),
+    RewardItem(
+      id: 'reward-vip-night-access',
+      name: 'VIP Night Access',
+      type: RewardType.experience,
+      costPoints: 2500,
+      imageUrl: vipNightAccessImageUrl,
+      description:
+          'After-hours museum entry with access to the observatory terrace.',
+      expiryLabel: 'Limited monthly event',
+    ),
+  ];
+
+  static final UserProfile currentUser = UserProfile(
+    id: 'user-alex-carter',
+    displayName: 'Alex Carter',
+    avatarUrl: alexCarterAvatarUrl,
+    memberSince: 'Member since 2024',
+    totalPoints: 2750,
+    questsCompleted: 8,
+    artifactsDiscovered: 24,
+    currentStreak: 5,
+    badgeIds: const [
+      'badge-grand-inventor',
+      'badge-star-navigator',
+      'badge-time-traveler',
+    ],
+    level: 'Explorer Level 4',
+  );
+
+  static final List<Challenge> challenges = [
+    Challenge(
+      id: 'challenge-brass-compass',
+      artifactId: 'artifact-brass-compass',
+      kind: ChallengeKind.multipleChoice,
+      rewardPoints: 150,
+      questions: [
+        ChallengeQuestion(
+          id: 'challenge-brass-compass-q1',
+          prompt:
+              'What core problem did the maritime brass compass help solve?',
+          options: const [
+            'Measuring sea depth',
+            'Maintaining direction during navigation',
+            'Tracking cargo inventory',
+            'Predicting storms with pressure',
+          ],
+          correctIndex: 1,
+          hint: 'Think about what sailors need even on cloudy nights.',
+          explanation:
+              'A compass gave navigators a dependable sense of direction when landmarks were out of sight.',
+        ),
+        ChallengeQuestion(
+          id: 'challenge-brass-compass-q2',
+          prompt:
+              'Which material pair is listed for the compass in the exhibit?',
+          options: const [
+            'Bronze and oak',
+            'Brass and glass',
+            'Iron and marble',
+            'Copper and vellum',
+          ],
+          correctIndex: 1,
+          hint: 'The artifact card emphasizes the polished case and face.',
+          explanation:
+              'The exhibit describes the compass as being made from brass and glass.',
+        ),
+        ChallengeQuestion(
+          id: 'challenge-brass-compass-q3',
+          prompt: 'Why was compass reliability important during long voyages?',
+          options: const [
+            'It improved ship decoration standards',
+            'It replaced every other instrument on board',
+            'It supported route planning and mapping accuracy',
+            'It generated power for lanterns',
+          ],
+          correctIndex: 2,
+          hint: 'Focus on exploration and map-making outcomes.',
+          explanation:
+              'Reliable direction-finding enabled longer routes and more accurate mapping during maritime exploration.',
+        ),
+      ],
+    ),
+    Challenge(
+      id: 'challenge-galilean-telescope',
+      artifactId: 'artifact-galilean-telescope',
+      kind: ChallengeKind.multipleChoice,
+      rewardPoints: 150,
+      questions: [
+        ChallengeQuestion(
+          id: 'challenge-galilean-telescope-q1',
+          prompt: 'What shift did early telescopes bring to astronomy?',
+          options: const [
+            'From ritual to agriculture',
+            'From map drawing to printing',
+            'From naked-eye viewing to evidence-driven observation',
+            'From steam power to electricity',
+          ],
+          correctIndex: 2,
+          hint: 'The telescope changed how people proved what they saw.',
+          explanation:
+              'Telescopes let astronomers collect observational evidence beyond what the naked eye could confirm.',
+        ),
+        ChallengeQuestion(
+          id: 'challenge-galilean-telescope-q2',
+          prompt:
+              'Which origin is associated with the Galilean telescope display?',
+          options: const ['Italy', 'Britain', 'Ottoman Empire', 'France'],
+          correctIndex: 0,
+          hint: 'Think of Galileo.',
+          explanation:
+              'The reproduction is tied to Italy, reflecting Galileo’s early work there.',
+        ),
+        ChallengeQuestion(
+          id: 'challenge-galilean-telescope-q3',
+          prompt:
+              'What detail does the exhibit highlight about the instrument?',
+          options: const [
+            'A compact tube with a simple lens arrangement',
+            'A pendulum-driven focusing motor',
+            'An internal clockwork map projector',
+            'A brass compass hidden in the eyepiece',
+          ],
+          correctIndex: 0,
+          hint: 'The description focuses on physical construction.',
+          explanation:
+              'The exhibit notes the compact tube and simple lens arrangement that defined early refracting telescopes.',
+        ),
+      ],
+    ),
+  ];
+
+  static final List<ChallengeAttempt> challengeAttempts = [];
 }

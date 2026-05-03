@@ -57,9 +57,9 @@ class _QuestContentState extends ConsumerState<_QuestContent> {
       context.push('/scan');
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not start mission: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Could not start mission: $e')));
     } finally {
       if (mounted) setState(() => _starting = false);
     }
@@ -81,8 +81,10 @@ class _QuestContentState extends ConsumerState<_QuestContent> {
                       context.canPop() ? context.pop() : context.go('/'),
                   icon: const Icon(Icons.chevron_left_rounded),
                   padding: EdgeInsets.zero,
-                  constraints:
-                      const BoxConstraints.tightFor(width: 32, height: 32),
+                  constraints: const BoxConstraints.tightFor(
+                    width: 32,
+                    height: 32,
+                  ),
                 ),
                 const SizedBox(width: 8),
                 Text(
@@ -106,18 +108,14 @@ class _QuestContentState extends ConsumerState<_QuestContent> {
             ),
             const SizedBox(height: 12),
             Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               decoration: BoxDecoration(
                 color: AppColors.brand.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(999),
               ),
               child: Text(
                 'CATEGORY: ${quest.category.toUpperCase()}',
-                style: AppText.eyebrow.copyWith(
-                  fontSize: 10,
-                  letterSpacing: 1,
-                ),
+                style: AppText.eyebrow.copyWith(fontSize: 10, letterSpacing: 1),
               ),
             ),
             const SizedBox(height: 24),
@@ -142,8 +140,9 @@ class _QuestContentState extends ConsumerState<_QuestContent> {
             const SizedBox(height: 12),
             RewardSummaryCard(
               points: quest.rewardPoints,
-              badgeCount:
-                  quest.rewardBadgeIds.isEmpty ? 1 : quest.rewardBadgeIds.length,
+              badgeCount: quest.rewardBadgeIds.isEmpty
+                  ? 1
+                  : quest.rewardBadgeIds.length,
             ),
             const SizedBox(height: 28),
             SizedBox(
@@ -189,8 +188,7 @@ class _QuestContentState extends ConsumerState<_QuestContent> {
             SizedBox(
               width: double.infinity,
               child: OutlinedButton(
-                onPressed: () =>
-                    showHintsBottomSheet(context, quest.hints),
+                onPressed: () => showHintsBottomSheet(context, quest.hints),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.brand,
                   side: BorderSide(

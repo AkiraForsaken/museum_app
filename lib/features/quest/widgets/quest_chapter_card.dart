@@ -34,15 +34,14 @@ class QuestChapterCard extends StatelessWidget {
             children: [
               Text(
                 'CHAPTER ${quest.chapter}',
-                style: AppText.eyebrow.copyWith(
-                  fontSize: 10,
-                  letterSpacing: 1,
-                ),
+                style: AppText.eyebrow.copyWith(fontSize: 10, letterSpacing: 1),
               ),
               const Spacer(),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.brand.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(999),
@@ -79,10 +78,7 @@ class QuestChapterCard extends StatelessWidget {
               const Spacer(),
               Text(
                 '$percent%',
-                style: AppText.eyebrow.copyWith(
-                  fontSize: 12,
-                  letterSpacing: 0,
-                ),
+                style: AppText.eyebrow.copyWith(fontSize: 12, letterSpacing: 0),
               ),
             ],
           ),

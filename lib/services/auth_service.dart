@@ -32,8 +32,9 @@ class AuthService {
 
   static User? get currentUser => _isDesktopPreview ? null : _auth.currentUser;
 
-  static Stream<User?> get authStateChanges =>
-      _isDesktopPreview ? const Stream<User?>.empty() : _auth.authStateChanges();
+  static Stream<User?> get authStateChanges => _isDesktopPreview
+      ? const Stream<User?>.empty()
+      : _auth.authStateChanges();
 }
 
 class AuthChangeNotifier extends ChangeNotifier {

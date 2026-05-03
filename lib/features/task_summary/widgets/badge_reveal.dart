@@ -18,8 +18,10 @@ class _BadgeRevealState extends State<BadgeReveal>
     duration: const Duration(milliseconds: 600),
   );
 
-  late final Animation<double> _scale = Tween<double>(begin: 0.5, end: 1.0)
-      .animate(CurvedAnimation(parent: _controller, curve: Curves.elasticOut));
+  late final Animation<double> _scale = Tween<double>(
+    begin: 0.5,
+    end: 1.0,
+  ).animate(CurvedAnimation(parent: _controller, curve: Curves.elasticOut));
 
   late final Animation<double> _fade = CurvedAnimation(
     parent: _controller,
@@ -64,9 +66,7 @@ class _BadgeRevealState extends State<BadgeReveal>
             decoration: BoxDecoration(
               color: AppColors.surface,
               shape: BoxShape.circle,
-              border: Border.all(
-                color: AppColors.brand.withValues(alpha: 0.1),
-              ),
+              border: Border.all(color: AppColors.brand.withValues(alpha: 0.1)),
               boxShadow: [
                 BoxShadow(
                   color: AppColors.brand.withValues(alpha: 0.1),

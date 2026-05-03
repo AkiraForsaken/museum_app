@@ -47,9 +47,7 @@ class _RelatedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final eyebrow = artifact.tags.isNotEmpty
-        ? artifact.tags.first
-        : 'ARTIFACT';
+    final eyebrow = artifact.tags.isNotEmpty ? artifact.tags.first : 'ARTIFACT';
 
     return SizedBox(
       width: 220,

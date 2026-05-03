@@ -122,11 +122,7 @@ class _OriginFlag extends StatelessWidget {
   Widget build(BuildContext context) {
     final flag = _flags[origin];
     if (flag == null) {
-      return const Icon(
-        Icons.public_rounded,
-        size: 20,
-        color: AppColors.brand,
-      );
+      return const Icon(Icons.public_rounded, size: 20, color: AppColors.brand);
     }
     return Text(flag, style: const TextStyle(fontSize: 18));
   }

@@ -29,13 +29,13 @@ class _TaskSummaryScreenState extends ConsumerState<TaskSummaryScreen> {
   @override
   void initState() {
     super.initState();
-    _future =
-        ref.read(completeQuestActionProvider)(widget.questId);
+    _future = ref.read(completeQuestActionProvider)(widget.questId);
   }
 
   Future<void> _onNextMission() async {
-    final quests =
-        await ref.read(museumRepositoryProvider).getAvailableQuests();
+    final quests = await ref
+        .read(museumRepositoryProvider)
+        .getAvailableQuests();
     if (!mounted) return;
     final next = quests.firstWhere(
       (q) => q.status == QuestStatus.available,
@@ -60,9 +60,9 @@ class _TaskSummaryScreenState extends ConsumerState<TaskSummaryScreen> {
       ),
     );
     if (next.id == '__none__') {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('All quests done!')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('All quests done!')));
       context.go('/');
     } else {
       context.go('/quests/${next.id}');
@@ -187,10 +187,7 @@ class _SummaryContent extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 32),
-                _PrimaryButton(
-                  label: 'Next Mission',
-                  onPressed: onNextMission,
-                ),
+                _PrimaryButton(label: 'Next Mission', onPressed: onNextMission),
                 const SizedBox(height: 16),
                 Row(
                   children: [
@@ -316,13 +313,9 @@ class _SecondaryButton extends StatelessWidget {
       style: OutlinedButton.styleFrom(
         backgroundColor: AppColors.surface,
         foregroundColor: labelColor,
-        side: BorderSide(
-          color: AppColors.inkMuted.withValues(alpha: 0.2),
-        ),
+        side: BorderSide(color: AppColors.inkMuted.withValues(alpha: 0.2)),
         padding: const EdgeInsets.symmetric(vertical: 17),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(999),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,

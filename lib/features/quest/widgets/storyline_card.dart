@@ -30,10 +30,7 @@ class StorylineCard extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 'STORYLINE',
-                style: AppText.eyebrow.copyWith(
-                  fontSize: 10,
-                  letterSpacing: 1,
-                ),
+                style: AppText.eyebrow.copyWith(fontSize: 10, letterSpacing: 1),
               ),
             ],
           ),

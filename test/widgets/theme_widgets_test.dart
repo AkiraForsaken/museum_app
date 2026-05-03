@@ -9,9 +9,7 @@ import 'package:museum_app/widgets/section_header.dart';
 import 'package:museum_app/widgets/tip_card.dart';
 
 void main() {
-  testWidgets('AppTheme.light exposes the shared color system', (
-    tester,
-  ) async {
+  testWidgets('AppTheme.light exposes the shared color system', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.light,
@@ -19,9 +17,7 @@ void main() {
       ),
     );
 
-    final theme = Theme.of(
-      tester.element(find.byType(Scaffold)),
-    );
+    final theme = Theme.of(tester.element(find.byType(Scaffold)));
 
     expect(theme.scaffoldBackgroundColor, AppColors.surface);
     expect(theme.colorScheme.primary, AppColors.brand);

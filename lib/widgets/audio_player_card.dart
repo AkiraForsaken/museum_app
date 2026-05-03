@@ -80,8 +80,7 @@ class _AudioPlayerCardState extends ConsumerState<AudioPlayerCard> {
                 shape: const CircleBorder(),
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
-                  onTap: () =>
-                      ref.read(audioGuideServiceProvider).toggle(),
+                  onTap: () => ref.read(audioGuideServiceProvider).toggle(),
                   customBorder: const CircleBorder(),
                   child: SizedBox(
                     width: 40,
@@ -126,8 +125,7 @@ class _AudioPlayerCardState extends ConsumerState<AudioPlayerCard> {
               thumbColor: AppColors.surface,
               overlayColor: AppColors.surface.withValues(alpha: 0.2),
               thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
-              overlayShape:
-                  const RoundSliderOverlayShape(overlayRadius: 14),
+              overlayShape: const RoundSliderOverlayShape(overlayRadius: 14),
             ),
             child: Slider(
               value: progress,

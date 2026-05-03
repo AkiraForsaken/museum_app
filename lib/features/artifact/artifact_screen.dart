@@ -158,9 +158,7 @@ class _Quote extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 4, 0, 4),
       decoration: const BoxDecoration(
-        border: Border(
-          left: BorderSide(color: Color(0xFF7C9CFF), width: 2),
-        ),
+        border: Border(left: BorderSide(color: Color(0xFF7C9CFF), width: 2)),
       ),
       child: Text(
         text,

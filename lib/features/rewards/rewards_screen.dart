@@ -17,17 +17,13 @@ class _RewardsScreenState extends State<RewardsScreen> {
     // when a dedicated Rewards entry is added.
     return FloatingScaffold(
       activeTab: NavTab.profile,
-      appBar: AppBar(
-        title: const Text("Museum App"),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text("Museum App"), centerTitle: true),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               // Greeting / Header
               const Text(
                 "Welcome back 👋",
@@ -48,7 +44,10 @@ class _RewardsScreenState extends State<RewardsScreen> {
 
               const SizedBox(height: 10),
 
-              _buildCard("Basic Discovery", "Explore artifacts at your own pace"),
+              _buildCard(
+                "Basic Discovery",
+                "Explore artifacts at your own pace",
+              ),
 
               const SizedBox(height: 20),
 
@@ -73,7 +72,6 @@ class _RewardsScreenState extends State<RewardsScreen> {
           ),
         ),
       ),
-
     );
   }
 
@@ -95,11 +93,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
-          BoxShadow(
-            color: Colors.black12,
-            blurRadius: 6,
-            offset: Offset(0, 3),
-          ),
+          BoxShadow(color: Colors.black12, blurRadius: 6, offset: Offset(0, 3)),
         ],
       ),
       child: Column(
