@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import '../../../widgets/app_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../models/artifact.dart';
@@ -76,8 +76,8 @@ class _RelatedCard extends StatelessWidget {
                     SizedBox(
                       height: 150,
                       width: double.infinity,
-                      child: CachedNetworkImage(
-                        imageUrl: artifact.heroImageUrl,
+                      child: AppImage(
+                        path: artifact.heroImageUrl,
                         fit: BoxFit.cover,
                         placeholder: (c, _) =>
                             Container(color: AppColors.surfaceAlt),

@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import '../../widgets/app_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -7,8 +7,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
 import '../../widgets/floating_scaffold.dart';
 
-const _heroImageUrl =
-    'https://images.unsplash.com/photo-1554907984-15263bfd63bd?auto=format&fit=crop&w=1200&q=80';
+const _heroImageUrl = 'assets/images/splash/hero.jpg';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
@@ -163,8 +162,8 @@ class _HeroBanner extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                CachedNetworkImage(
-                  imageUrl: _heroImageUrl,
+                AppImage(
+                  path: _heroImageUrl,
                   fit: BoxFit.cover,
                   placeholder: (context, _) =>
                       Container(color: AppColors.surfaceAlt),

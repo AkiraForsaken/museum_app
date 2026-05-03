@@ -9,34 +9,29 @@ import '../models/room.dart';
 import '../models/user_profile.dart';
 
 class MockMuseumData {
-  static const universeHeroImageUrl =
-      'https://www.figma.com/api/mcp/asset/e17e91c3-7e33-4162-b236-c5426eb0d1b6';
+  static const universeHeroImageUrl = 'assets/images/rooms/universe_hero.png';
   static const galileanTelescopeImageUrl =
-      'https://www.figma.com/api/mcp/asset/edde7ea8-101d-4af4-bc67-ba2dacdeca02';
+      'assets/images/artifacts/galilean_telescope.png';
   static const solarSystemModelImageUrl =
-      'https://www.figma.com/api/mcp/asset/0d88fb3d-6bcb-4d33-8779-9788f297d75f';
+      'assets/images/artifacts/solar_system_model.png';
   static const brassCompassImageUrl =
-      'https://www.figma.com/api/mcp/asset/97b35f29-7d71-4fd3-b9b0-6f0d1f86f03c';
-  static const astrolabeImageUrl =
-      'https://www.figma.com/api/mcp/asset/aded29c7-75e6-4553-9466-2f3117f7ca34';
+      'assets/images/artifacts/brass_compass.png';
+  static const astrolabeImageUrl = 'assets/images/artifacts/astrolabe.png';
   static const marineChronometerImageUrl =
-      'https://www.figma.com/api/mcp/asset/2de862a6-8135-48d2-8907-e6bfd3bb5e2e';
+      'assets/images/artifacts/marine_chronometer.png';
   static const grandInventorBadgeIconUrl =
-      'https://www.figma.com/api/mcp/asset/9008c6aa-9a6b-4a21-9f6a-9a1988c0a742';
-  static const alexCarterAvatarUrl =
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80';
+      'assets/images/badges/grand_inventor.png';
+  static const alexCarterAvatarUrl = 'assets/images/avatars/alex_carter.jpg';
   static const museumCafeVoucherImageUrl =
-      'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80';
-  static const toteBagImageUrl =
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80';
-  static const guidedTourImageUrl =
-      'https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80';
+      'assets/images/rewards/museum_cafe_voucher.jpg';
+  static const toteBagImageUrl = 'assets/images/rewards/tote_bag.jpg';
+  static const guidedTourImageUrl = 'assets/images/rewards/guided_tour.jpg';
   static const planetariumPassImageUrl =
-      'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80';
+      'assets/images/rewards/planetarium_pass.jpg';
   static const exhibitionCatalogImageUrl =
-      'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80';
+      'assets/images/rewards/exhibition_catalog.jpg';
   static const vipNightAccessImageUrl =
-      'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=80';
+      'assets/images/rewards/vip_night_access.jpg';
 
   static final List<Room> rooms = [
     Room(

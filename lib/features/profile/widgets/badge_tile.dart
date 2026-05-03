@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import '../../../widgets/app_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../models/badge.dart' as app_model;
@@ -13,8 +13,8 @@ class BadgeTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final image = ClipOval(
-      child: CachedNetworkImage(
-        imageUrl: badge.iconUrl,
+      child: AppImage(
+        path: badge.iconUrl,
         width: 52,
         height: 52,
         fit: BoxFit.cover,

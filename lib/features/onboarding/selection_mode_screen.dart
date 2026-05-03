@@ -91,8 +91,7 @@ class _SelectionModeContent extends StatelessWidget {
                 'A vibrant, gamified experience for the curious and the brave.',
             ctaLabel: 'Select',
             onPressed: () => context.go('/quests'),
-            imageUrl:
-                'https://www.figma.com/api/mcp/asset/457c0afc-3ff5-4a05-aa58-11647298f625',
+            imageUrl: 'assets/images/onboarding/filled.png',
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,

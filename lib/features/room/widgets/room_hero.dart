@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import '../../../widgets/app_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -63,8 +63,8 @@ class RoomHero extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              CachedNetworkImage(
-                imageUrl: room.heroImageUrl,
+              AppImage(
+                path: room.heroImageUrl,
                 fit: BoxFit.cover,
                 placeholder: (context, url) => Container(
                   decoration: const BoxDecoration(

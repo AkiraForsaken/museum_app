@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import '../../widgets/app_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -43,8 +43,8 @@ class ScanArtifactScreen extends ConsumerWidget {
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
-                        CachedNetworkImage(
-                          imageUrl: artifact.heroImageUrl,
+                        AppImage(
+                          path: artifact.heroImageUrl,
                           fit: BoxFit.cover,
                           placeholder: (context, _) =>
                               Container(color: AppColors.surfaceAlt),

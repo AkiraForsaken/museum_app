@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import '../../widgets/app_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -310,8 +310,8 @@ class _RewardCard extends StatelessWidget {
             child: SizedBox(
               width: 64,
               height: 64,
-              child: CachedNetworkImage(
-                imageUrl: item.imageUrl,
+              child: AppImage(
+                path: item.imageUrl,
                 fit: BoxFit.cover,
                 placeholder: (context, _) =>
                     Container(color: AppColors.surfaceAlt),

@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import '../../../widgets/app_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_colors.dart';
@@ -60,8 +60,8 @@ class ModeCard extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    CachedNetworkImage(
-                      imageUrl: imageUrl,
+                    AppImage(
+                      path: imageUrl,
                       fit: BoxFit.cover,
                       placeholder: (context, _) => DecoratedBox(
                         decoration: BoxDecoration(gradient: gradient),

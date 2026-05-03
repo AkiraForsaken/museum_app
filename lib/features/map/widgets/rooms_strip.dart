@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import '../../../widgets/app_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -57,8 +57,8 @@ class _RoomCard extends StatelessWidget {
               child: SizedBox(
                 height: 110,
                 width: double.infinity,
-                child: CachedNetworkImage(
-                  imageUrl: room.heroImageUrl,
+                child: AppImage(
+                  path: room.heroImageUrl,
                   fit: BoxFit.cover,
                   placeholder: (context, _) =>
                       Container(color: AppColors.surfaceAlt),

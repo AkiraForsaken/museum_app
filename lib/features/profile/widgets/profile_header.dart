@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import '../../../widgets/app_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../models/user_profile.dart';
@@ -51,8 +51,8 @@ class ProfileHeader extends StatelessWidget {
                       ),
                     ),
                     child: ClipOval(
-                      child: CachedNetworkImage(
-                        imageUrl: user.avatarUrl,
+                      child: AppImage(
+                        path: user.avatarUrl,
                         fit: BoxFit.cover,
                         placeholder: (context, _) =>
                             Container(color: Colors.white24),
