@@ -22,7 +22,7 @@ class BottomNavBar extends StatelessWidget {
       tab: NavTab.home,
       icon: Icons.home_rounded,
       label: 'HOME',
-      route: '/',
+      route: '/home',
     ),
     _TabData(
       tab: NavTab.map,

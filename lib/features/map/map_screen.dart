@@ -55,7 +55,7 @@ class MapScreen extends ConsumerWidget {
                   completion: completion,
                   levelLabel: level,
                   onBack: () =>
-                      context.canPop() ? context.pop() : context.go('/'),
+                      context.canPop() ? context.pop() : context.go('/home'),
                 ),
                 const SizedBox(height: 20),
                 FloorSelector(

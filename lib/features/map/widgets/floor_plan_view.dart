@@ -62,14 +62,26 @@ class FloorPlanView extends StatelessWidget {
                   ),
                 ),
               Positioned(
-                top: 24,
-                left: 24,
-                child: _MarkerPill(label: 'Entrance', color: AppColors.brand),
+                top: 12,
+                left: 0,
+                right: 0,
+                child: Center(
+                  child: _MarkerPill(
+                    label: 'Entrance',
+                    color: AppColors.brand,
+                  ),
+                ),
               ),
               Positioned(
-                right: 24,
-                top: 150,
-                child: _MarkerPill(label: 'Exit', color: AppColors.brandDark),
+                bottom: 12,
+                left: 0,
+                right: 0,
+                child: Center(
+                  child: _MarkerPill(
+                    label: 'Exit',
+                    color: AppColors.brandDark,
+                  ),
+                ),
               ),
             ],
           ),

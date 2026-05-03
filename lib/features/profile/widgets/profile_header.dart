@@ -12,10 +12,7 @@ class ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.of(context).size.height * 0.28;
-
     return Container(
-      height: height,
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -27,8 +24,9 @@ class ProfileHeader extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+          padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Row(
                 children: [
@@ -37,7 +35,7 @@ class ProfileHeader extends StatelessWidget {
                   _OverlayIcon(icon: Icons.settings_outlined),
                 ],
               ),
-              const Spacer(),
+              const SizedBox(height: 20),
               Stack(
                 clipBehavior: Clip.none,
                 children: [

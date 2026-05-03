@@ -78,7 +78,7 @@ class _QuestContentState extends ConsumerState<_QuestContent> {
               children: [
                 IconButton(
                   onPressed: () =>
-                      context.canPop() ? context.pop() : context.go('/'),
+                      context.canPop() ? context.pop() : context.go('/home'),
                   icon: const Icon(Icons.chevron_left_rounded),
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints.tightFor(

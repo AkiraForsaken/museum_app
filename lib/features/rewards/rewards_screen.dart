@@ -51,7 +51,7 @@ class RewardsScreen extends ConsumerWidget {
                     children: [
                       IconButton(
                         onPressed: () =>
-                            context.canPop() ? context.pop() : context.go('/'),
+                            context.canPop() ? context.pop() : context.go('/home'),
                         icon: const Icon(Icons.arrow_back_ios_new_rounded),
                       ),
                       Text(

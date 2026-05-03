@@ -80,7 +80,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                         if (context.canPop()) {
                           context.pop();
                         } else {
-                          context.go('/');
+                          context.go('/home');
                         }
                       },
                     ),

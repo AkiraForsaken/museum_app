@@ -14,7 +14,7 @@ class RoomsStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 210,
+      height: 232,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: rooms.length,

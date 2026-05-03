@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:museum_app/features/artifact/artifact_screen.dart';
-import 'package:museum_app/features/home/home_screen.dart';
 import 'package:museum_app/features/map/map_screen.dart';
+import 'package:museum_app/features/onboarding/selection_mode_screen.dart';
 import 'package:museum_app/features/quest/quest_list_screen.dart';
 import 'package:museum_app/features/quest/quest_screen.dart';
 import 'package:museum_app/features/room/room_screen.dart';
@@ -15,7 +15,7 @@ GoRouter _buildTestRouter() {
   return GoRouter(
     initialLocation: '/',
     routes: [
-      GoRoute(path: '/', builder: (_, _) => const HomeScreen()),
+      GoRoute(path: '/', builder: (_, _) => const SelectionModeScreen()),
       GoRoute(path: '/map', builder: (_, _) => const MapScreen()),
       GoRoute(
         path: '/rooms/:id',
@@ -69,7 +69,7 @@ void main() {
     await _settle(tester);
 
     // Home renders with the redesigned dashboard (greeting + 2 mode cards).
-    expect(find.text('Start Game Mode'), findsOneWidget);
+    expect(find.text('Adventure Mode'), findsOneWidget);
 
     // Drive navigation programmatically — taps on the hero card are flaky in
     // a fixed test viewport because of overlapping image overlays.

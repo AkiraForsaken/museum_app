@@ -4,10 +4,10 @@ import '../features/artifact/artifact_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/challenge/challenge_screen.dart';
 import '../features/auth/register_screen.dart';
-import '../features/home/home_screen.dart';
 import '../features/map/map_screen.dart';
 import '../features/onboarding/selection_mode_screen.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/splash/splash_screen.dart';
 import '../features/quest/quest_list_screen.dart';
 import '../features/quest/quest_screen.dart';
 import '../features/rewards/rewards_screen.dart';
@@ -29,6 +29,7 @@ final router = GoRouter(
     final isAuthRoute = loc == '/login' || loc == '/register';
     final isPublicRoute =
         loc == '/' ||
+        loc == '/home' ||
         loc == '/map' ||
         loc == '/quests' ||
         loc.startsWith('/quests/') ||
@@ -36,13 +37,14 @@ final router = GoRouter(
         loc.startsWith('/artifacts/');
 
     if (!loggedIn && !isAuthRoute && !isPublicRoute) return '/login';
-    if (loggedIn && isAuthRoute) return '/select-mode';
+    if (loggedIn && isAuthRoute) return '/home';
+    if (loc == '/select-mode') return '/home';
     return null;
   },
   routes: [
-    GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
+    GoRoute(path: '/', builder: (context, state) => const SplashScreen()),
     GoRoute(
-      path: '/select-mode',
+      path: '/home',
       builder: (context, state) => const SelectionModeScreen(),
     ),
     GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),

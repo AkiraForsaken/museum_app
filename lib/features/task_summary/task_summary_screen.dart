@@ -63,7 +63,7 @@ class _TaskSummaryScreenState extends ConsumerState<TaskSummaryScreen> {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('All quests done!')));
-      context.go('/');
+      context.go('/home');
     } else {
       context.go('/quests/${next.id}');
     }
@@ -205,7 +205,7 @@ class _SummaryContent extends StatelessWidget {
                         icon: Icons.home_rounded,
                         label: 'Home',
                         labelColor: AppColors.ink,
-                        onPressed: () => context.go('/'),
+                        onPressed: () => context.go('/home'),
                       ),
                     ),
                   ],

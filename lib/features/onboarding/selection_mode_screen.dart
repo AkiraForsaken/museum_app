@@ -6,6 +6,7 @@ import '../../data/mock_museum_data.dart';
 import '../../providers/museum_providers.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
+import '../../widgets/bottom_nav_bar.dart';
 import '../../widgets/floating_scaffold.dart';
 import 'widgets/mode_card.dart';
 
@@ -21,7 +22,7 @@ class SelectionModeScreen extends ConsumerWidget {
     );
 
     return FloatingScaffold(
-      activeTab: null,
+      activeTab: NavTab.home,
       backgroundColor: AppColors.surface,
       body: SafeArea(
         child: currentUserAsync.when(
@@ -179,21 +180,6 @@ class _SelectionModeContent extends StatelessWidget {
                   ),
                 ),
               ],
-            ),
-          ),
-          const SizedBox(height: 20),
-          Center(
-            child: TextButton(
-              onPressed: () => context.go('/'),
-              style: TextButton.styleFrom(foregroundColor: AppColors.inkSoft),
-              child: Text(
-                'Skip — go to Home',
-                style: AppText.button.copyWith(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.inkSoft,
-                ),
-              ),
             ),
           ),
         ],

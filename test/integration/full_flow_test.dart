@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:museum_app/features/artifact/artifact_screen.dart';
 import 'package:museum_app/features/challenge/challenge_screen.dart';
-import 'package:museum_app/features/home/home_screen.dart';
 import 'package:museum_app/features/map/map_screen.dart';
 import 'package:museum_app/features/onboarding/selection_mode_screen.dart';
 import 'package:museum_app/features/profile/profile_screen.dart';
@@ -21,9 +20,9 @@ GoRouter _buildRouter(String initialLocation) {
   return GoRouter(
     initialLocation: initialLocation,
     routes: [
-      GoRoute(path: '/', builder: (_, _) => const HomeScreen()),
+      GoRoute(path: '/', builder: (_, _) => const SelectionModeScreen()),
       GoRoute(
-        path: '/select-mode',
+        path: '/home',
         builder: (_, _) => const SelectionModeScreen(),
       ),
       GoRoute(path: '/map', builder: (_, _) => const MapScreen()),
@@ -93,7 +92,7 @@ void main() {
   testWidgets('selection mode renders both Game and Basic options', (
     tester,
   ) async {
-    await _pumpApp(tester, _buildRouter('/select-mode'));
+    await _pumpApp(tester, _buildRouter('/home'));
     expect(find.text('Adventure Mode'), findsOneWidget);
     expect(find.text('Basic Discovery'), findsOneWidget);
   });
