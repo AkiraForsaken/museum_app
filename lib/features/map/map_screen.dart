@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../models/room.dart';
+import '../../data/mock_museum_data.dart';
 import '../../providers/museum_providers.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
@@ -85,6 +86,8 @@ class MapScreen extends ConsumerWidget {
                         'the active checkpoint.',
                   ),
                 ],
+                const SizedBox(height: 24),
+                _MissionsCta(hasActiveQuest: activeQuest != null),
               ],
             );
           },
@@ -140,6 +143,30 @@ class MapScreen extends ConsumerWidget {
               Text(
                 '${room.floor} • ${room.wing} • ${room.durationMin} min',
                 style: AppText.secondary,
+              ),
+              Builder(
+                builder: (context) {
+                  final code = MockMuseumData.roomCodeMap.entries
+                      .firstWhere(
+                        (entry) => entry.value == room.id,
+                        orElse: () => const MapEntry('', ''),
+                      )
+                      .key;
+                  if (code.isEmpty) {
+                    return const SizedBox.shrink();
+                  }
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(
+                      'Code: $code',
+                      style: AppText.caption.copyWith(
+                        fontFamily: 'monospace',
+                        fontSize: 12,
+                        color: AppColors.inkSoft,
+                      ),
+                    ),
+                  );
+                },
               ),
               const SizedBox(height: 18),
               SizedBox(
@@ -264,6 +291,36 @@ class _MapHeader extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _MissionsCta extends StatelessWidget {
+  const _MissionsCta({required this.hasActiveQuest});
+
+  final bool hasActiveQuest;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton.icon(
+        onPressed: () => context.push('/quests'),
+        icon: const Icon(Icons.assignment_rounded, size: 18),
+        label: Text(
+          hasActiveQuest ? 'View All Missions' : 'Browse Adventure Missions',
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+        ),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.brand,
+          foregroundColor: AppColors.surface,
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(999),
+          ),
+          elevation: 0,
+        ),
+      ),
     );
   }
 }

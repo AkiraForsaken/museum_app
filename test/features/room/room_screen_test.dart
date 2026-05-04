@@ -32,11 +32,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 50));
 
     expect(find.text('Universe & The Stars'), findsOneWidget);
-    expect(find.text('Overview of the\nRoom'), findsOneWidget);
     expect(find.text('Featured Artifacts'), findsOneWidget);
     expect(find.text('Galilean Telescope'), findsOneWidget);
     expect(find.text('Solar System Model'), findsOneWidget);
-    expect(find.text('EXPLORER\'S TIP'), findsOneWidget);
   });
 
   testWidgets('loading state is shown before room data resolves', (

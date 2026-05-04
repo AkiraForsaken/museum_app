@@ -8,6 +8,8 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
 import '../../widgets/bottom_nav_bar.dart';
 import '../../widgets/floating_scaffold.dart';
+import '../../data/mock_museum_data.dart';
+import '../quest/widgets/mission_guide_card.dart';
 import 'widgets/manual_entry_sheet.dart';
 import 'widgets/scan_overlay.dart';
 
@@ -72,24 +74,35 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
               bottom: false,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Row(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _OverlayButton(
-                      icon: Icons.arrow_back_rounded,
-                      onTap: () {
-                        if (context.canPop()) {
-                          context.pop();
-                        } else {
-                          context.go('/home');
-                        }
-                      },
+                    Row(
+                      children: [
+                        _OverlayButton(
+                          icon: Icons.arrow_back_rounded,
+                          onTap: () {
+                            if (context.canPop()) {
+                              context.pop();
+                            } else {
+                              context.go('/home');
+                            }
+                          },
+                        ),
+                        const Spacer(),
+                        _OverlayButton(
+                          icon: _flashEnabled
+                              ? Icons.flash_on_rounded
+                              : Icons.flash_off_rounded,
+                          onTap: _toggleFlash,
+                        ),
+                      ],
                     ),
-                    const Spacer(),
-                    _OverlayButton(
-                      icon: _flashEnabled
-                          ? Icons.flash_on_rounded
-                          : Icons.flash_off_rounded,
-                      onTap: _toggleFlash,
+                    const SizedBox(height: 12),
+                    const MissionGuideCard(
+                      variant: MissionGuideVariant.dark,
+                      showAbandon: true,
+                      compact: true,
                     ),
                   ],
                 ),
@@ -130,16 +143,15 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                 children: [
                   Expanded(
                     child: _DevButton(
-                      label: 'Simulate Big Bang',
-                      onTap: () => _handleRawPayload('room:room-big-bang'),
+                      label: 'Simulate UNIV',
+                      onTap: () => _handleRawPayload('room:UNIV'),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: _DevButton(
-                      label: 'Simulate Compass',
-                      onTap: () =>
-                          _handleRawPayload('artifact:artifact-brass-compass'),
+                      label: 'Simulate COMP',
+                      onTap: () => _handleRawPayload('artifact:COMP'),
                     ),
                   ),
                 ],
@@ -202,20 +214,32 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     final artifactMatch = _artifactPattern.firstMatch(raw);
 
     if (roomMatch != null) {
-      context.push('/scan/room/${roomMatch.group(1)!}');
-      _resetHandling();
-      return;
+      final code = roomMatch.group(1)?.trim().toUpperCase();
+      final roomId = code == null
+          ? null
+          : (MockMuseumData.roomCodeMap[code] ?? code);
+      if (roomId != null && roomId.isNotEmpty) {
+        context.push('/scan/room/$roomId');
+        _resetHandling();
+        return;
+      }
     }
 
     if (artifactMatch != null) {
-      context.push('/scan/artifact/${artifactMatch.group(1)!}');
-      _resetHandling();
-      return;
+      final code = artifactMatch.group(1)?.trim().toUpperCase();
+      final artifactId = code == null
+          ? null
+          : (MockMuseumData.artifactCodeMap[code] ?? code);
+      if (artifactId != null && artifactId.isNotEmpty) {
+        context.push('/scan/artifact/$artifactId');
+        _resetHandling();
+        return;
+      }
     }
 
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('QR không hợp lệ')));
+    ).showSnackBar(const SnackBar(content: Text('Invalid code')));
     _resetHandling();
   }
 
@@ -279,3 +303,4 @@ class _DevButton extends StatelessWidget {
     );
   }
 }
+

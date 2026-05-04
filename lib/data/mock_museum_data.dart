@@ -32,6 +32,18 @@ class MockMuseumData {
       'assets/images/rewards/exhibition_catalog.jpg';
   static const vipNightAccessImageUrl =
       'assets/images/rewards/vip_night_access.jpg';
+  static const Map<String, String> roomCodeMap = {
+    'UNIV': 'room-universe-stars',
+    'BANG': 'room-big-bang',
+    'ARCH': 'room-royal-academy-archives',
+  };
+  static const Map<String, String> artifactCodeMap = {
+    'GLLT': 'artifact-galilean-telescope',
+    'SOLR': 'artifact-solar-system-model',
+    'COMP': 'artifact-brass-compass',
+    'ASTR': 'artifact-astrolabe',
+    'CHRN': 'artifact-marine-chronometer',
+  };
 
   static final List<Room> rooms = [
     Room(
@@ -406,16 +418,12 @@ class MockMuseumData {
     displayName: 'Alex Carter',
     avatarUrl: alexCarterAvatarUrl,
     memberSince: 'Member since 2024',
-    totalPoints: 2750,
-    questsCompleted: 8,
-    artifactsDiscovered: 24,
-    currentStreak: 5,
-    badgeIds: const [
-      'badge-grand-inventor',
-      'badge-star-navigator',
-      'badge-time-traveler',
-    ],
-    level: 'Explorer Level 4',
+    totalPoints: 500,
+    questsCompleted: 1,
+    artifactsDiscovered: 2,
+    currentStreak: 1,
+    badgeIds: const ['badge-grand-inventor'],
+    level: 'Explorer Level 1',
   );
 
   static final List<Challenge> challenges = [

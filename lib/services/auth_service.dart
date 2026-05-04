@@ -35,6 +35,19 @@ class AuthService {
     return _auth.signOut();
   }
 
+  static Future<void> sendPasswordReset(String email) async {
+    if (_isDesktopPreview) {
+      // Linux/macOS desktop preview has no Firebase plugin → no email is
+      // actually sent. Surface this as a clear error so the UI can warn the
+      // user instead of silently pretending to succeed.
+      throw UnsupportedError(
+        'Password reset is unavailable in desktop preview. '
+        'Run on Web (-d chrome), Android, or iOS to send a real reset email.',
+      );
+    }
+    await _auth.sendPasswordResetEmail(email: email);
+  }
+
   static User? get currentUser => _isDesktopPreview ? null : _auth.currentUser;
 
   static Stream<User?> get authStateChanges => _isDesktopPreview

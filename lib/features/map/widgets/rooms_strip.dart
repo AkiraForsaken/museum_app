@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../models/room.dart';
+import '../../../data/mock_museum_data.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_text_styles.dart';
 
@@ -32,6 +33,12 @@ class _RoomCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final code = MockMuseumData.roomCodeMap.entries
+        .firstWhere(
+          (entry) => entry.value == room.id,
+          orElse: () => const MapEntry('', ''),
+        )
+        .key;
     return InkWell(
       onTap: () => context.push('/rooms/${room.id}'),
       borderRadius: BorderRadius.circular(28),
@@ -88,6 +95,17 @@ class _RoomCard extends StatelessWidget {
               '${room.floor} • ${room.wing}',
               style: AppText.secondary.copyWith(fontSize: 13),
             ),
+            if (code.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(
+                'Code: $code',
+                style: AppText.caption.copyWith(
+                  fontFamily: 'monospace',
+                  fontSize: 12,
+                  color: AppColors.inkSoft,
+                ),
+              ),
+            ],
           ],
         ),
       ),

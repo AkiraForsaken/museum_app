@@ -12,11 +12,15 @@ class ChallengeResultSheet extends StatefulWidget {
     required this.result,
     required this.onDone,
     required this.onTryAgain,
+    this.isMissionTarget = false,
+    this.onCompleteMission,
   });
 
   final ChallengeAttempt result;
   final VoidCallback onDone;
   final VoidCallback onTryAgain;
+  final bool isMissionTarget;
+  final VoidCallback? onCompleteMission;
 
   @override
   State<ChallengeResultSheet> createState() => _ChallengeResultSheetState();
@@ -108,21 +112,36 @@ class _ChallengeResultSheetState extends State<ChallengeResultSheet>
                 ),
               ),
               const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: widget.onDone,
-                  child: const Text('Done'),
+              if (widget.isMissionTarget &&
+                  widget.onCompleteMission != null) ...[
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: widget.onCompleteMission,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.success,
+                      foregroundColor: AppColors.surface,
+                    ),
+                    child: const Text('Complete Mission →'),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton(
-                  onPressed: widget.onTryAgain,
-                  child: const Text('Try Again'),
+              ] else ...[
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: widget.onDone,
+                    child: const Text('Done'),
+                  ),
                 ),
-              ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    onPressed: widget.onTryAgain,
+                    child: const Text('Try Again'),
+                  ),
+                ),
+              ],
             ],
           ),
         ],

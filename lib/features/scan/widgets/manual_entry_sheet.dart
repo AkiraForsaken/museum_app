@@ -40,7 +40,7 @@ class _ManualEntrySheetState extends State<ManualEntrySheet> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Enter a raw QR payload like `room:room-big-bang`.',
+            'Enter a raw QR payload like `room:UNIV`.',
             style: AppText.secondary,
           ),
           const SizedBox(height: 16),
@@ -48,7 +48,7 @@ class _ManualEntrySheetState extends State<ManualEntrySheet> {
             controller: _controller,
             autofocus: true,
             decoration: InputDecoration(
-              hintText: 'room:room-big-bang',
+              hintText: 'room:UNIV',
               filled: true,
               fillColor: AppColors.surfaceAlt,
               border: OutlineInputBorder(

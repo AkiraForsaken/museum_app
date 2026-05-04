@@ -24,7 +24,7 @@ class RewardsScreen extends ConsumerWidget {
     final selectedFilter = ref.watch(rewardFilterProvider);
 
     return FloatingScaffold(
-      activeTab: NavTab.scan,
+      activeTab: NavTab.profile,
       backgroundColor: AppColors.surface,
       body: SafeArea(
         child: userAsync.when(
@@ -50,8 +50,9 @@ class RewardsScreen extends ConsumerWidget {
                   Row(
                     children: [
                       IconButton(
-                        onPressed: () =>
-                            context.canPop() ? context.pop() : context.go('/home'),
+                        onPressed: () => context.canPop()
+                            ? context.pop()
+                            : context.go('/home'),
                         icon: const Icon(Icons.arrow_back_ios_new_rounded),
                       ),
                       Text(
@@ -223,7 +224,7 @@ class RewardsScreen extends ConsumerWidget {
       if (!context.mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Đã nhận ${item.name}!')));
+      ).showSnackBar(SnackBar(content: Text('Redeemed ${item.name}!')));
     } on InsufficientPointsException catch (error) {
       if (!context.mounted) return;
       final diff = error.requiredPoints - error.availablePoints;
@@ -231,7 +232,7 @@ class RewardsScreen extends ConsumerWidget {
         context: context,
         builder: (context) => AlertDialog(
           title: const Text('Insufficient points'),
-          content: Text('Bạn cần thêm $diff điểm để nhận phần thưởng này.'),
+          content: Text('You need $diff more points to redeem this reward.'),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),

@@ -68,7 +68,25 @@ class ChallengeScreen extends ConsumerWidget {
           error: (error, _) => Center(child: Text('Error: $error')),
           data: (challenge) {
             if (challenge == null) {
-              return const Center(child: Text('No challenge available.'));
+              // Defer pop + snackbar until after the current build frame so we
+              // don't mutate Navigator state during build. Render a transient
+              // spinner in the meantime.
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text(
+                      'No challenge for this artifact — points already credited from your visit.',
+                    ),
+                  ),
+                );
+                if (context.canPop()) {
+                  context.pop();
+                } else {
+                  context.go('/artifacts/$artifactId');
+                }
+              });
+              return const Center(child: CircularProgressIndicator());
             }
             return _ChallengeContent(
               artifactId: artifactId,
@@ -336,12 +354,30 @@ class _ChallengeContentState extends ConsumerState<_ChallengeContent> {
                         : () async {
                             final result = await _submit();
                             if (result == null || !context.mounted) return;
+                            final activeQuest = ref
+                                .read(activeQuestProvider)
+                                .maybeWhen(
+                                  data: (q) => q,
+                                  orElse: () => null,
+                                );
+                            final isMissionTarget =
+                                activeQuest?.targetArtifactId ==
+                                widget.artifactId;
                             await showModalBottomSheet<void>(
                               context: context,
                               isScrollControlled: true,
                               backgroundColor: Colors.transparent,
                               builder: (context) => ChallengeResultSheet(
                                 result: result,
+                                isMissionTarget: isMissionTarget,
+                                onCompleteMission: isMissionTarget
+                                    ? () {
+                                        Navigator.of(context).pop();
+                                        context.go(
+                                          '/quests/${activeQuest!.id}/complete',
+                                        );
+                                      }
+                                    : null,
                                 onDone: () {
                                   Navigator.of(context).pop();
                                   context.pop();

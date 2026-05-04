@@ -7,16 +7,40 @@ import '../../providers/museum_providers.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
 import '../../widgets/info_chip.dart';
+import '../quest/widgets/mission_guide_card.dart';
 
-class ScanArtifactScreen extends ConsumerWidget {
+class ScanArtifactScreen extends ConsumerStatefulWidget {
   const ScanArtifactScreen({super.key, required this.artifactId});
 
   final String artifactId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ScanArtifactScreen> createState() => _ScanArtifactScreenState();
+}
+
+class _ScanArtifactScreenState extends ConsumerState<ScanArtifactScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Landing on a scanned-artifact screen counts as having visited it —
+    // mark immediately so the active mission progresses without the user
+    // having to tap "Mark as Discovered" manually. Idempotent.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(markArtifactVisitedActionProvider)(widget.artifactId);
+    });
+  }
+
+  String get artifactId => widget.artifactId;
+
+  @override
+  Widget build(BuildContext context) {
     final artifactAsync = ref.watch(artifactByIdProvider(artifactId));
     final activeQuestAsync = ref.watch(activeQuestProvider);
+    final challengeAsync = ref.watch(challengeForArtifactProvider(artifactId));
+    final hasChallenge = challengeAsync.maybeWhen(
+      data: (ch) => ch != null,
+      orElse: () => false,
+    );
 
     return Scaffold(
       backgroundColor: AppColors.surface,
@@ -28,13 +52,27 @@ class ScanArtifactScreen extends ConsumerWidget {
             data: (quest) => quest,
             orElse: () => null,
           );
-          final canMarkDiscovered = activeQuest?.targetArtifactId == artifactId;
+          // Quest Checkpoint variant fires for both single-artifact targets
+          // and room-only quests where this artifact lives in the target room.
+          final isExactTarget = activeQuest?.targetArtifactId == artifactId;
+          final isInTargetRoom =
+              activeQuest != null &&
+              activeQuest.targetArtifactId == null &&
+              artifact.roomId == activeQuest.targetRoomId;
+          final canMarkDiscovered = isExactTarget || isInTargetRoom;
 
           return SafeArea(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
               children: [
-                const _ArtifactSuccessBanner(title: 'Scan Successful'),
+                _ArtifactSuccessBanner(
+                  title: canMarkDiscovered
+                      ? 'Quest Checkpoint Found!'
+                      : 'Scan Successful',
+                  isCheckpoint: canMarkDiscovered,
+                ),
+                const SizedBox(height: 16),
+                const MissionGuideCard(),
                 const SizedBox(height: 20),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(36),
@@ -103,34 +141,62 @@ class ScanArtifactScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 24),
                 Text(
-                  'Artifact identified.',
+                  canMarkDiscovered
+                      ? 'Mission target reached.'
+                      : 'Artifact identified.',
                   style: AppText.sectionHeader.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'Review its details, then mark it as discovered if it completes your active challenge.',
+                  canMarkDiscovered
+                      ? (hasChallenge
+                            ? "You've found the artifact for \"${activeQuest!.title}\". Take the bonus challenge or mark as discovered to claim your reward."
+                            : "You've found the artifact for \"${activeQuest!.title}\". Mark it as discovered to claim your reward.")
+                      : 'Review its details, then mark it as discovered if it completes your active challenge.',
                   style: AppText.body.copyWith(color: AppColors.inkSoft),
                 ),
                 const SizedBox(height: 24),
                 if (canMarkDiscovered) ...[
+                  if (hasChallenge) ...[
+                    _ArtifactPrimaryAction(
+                      label: 'Take Challenge (+150 bonus pts)',
+                      onTap: () => context.push('/challenges/$artifactId'),
+                    ),
+                    const SizedBox(height: 14),
+                    _ArtifactSecondaryAction(
+                      label: 'Mark as Discovered',
+                      onTap: () async {
+                        await ref.read(markArtifactVisitedActionProvider)(
+                          artifactId,
+                        );
+                        if (!context.mounted) return;
+                        context.go('/quests/${activeQuest!.id}/complete');
+                      },
+                    ),
+                  ] else
+                    _ArtifactPrimaryAction(
+                      label: 'Mark as Discovered',
+                      onTap: () async {
+                        await ref.read(markArtifactVisitedActionProvider)(
+                          artifactId,
+                        );
+                        if (!context.mounted) return;
+                        context.go('/quests/${activeQuest!.id}/complete');
+                      },
+                    ),
+                ] else ...[
                   _ArtifactPrimaryAction(
-                    label: 'Mark as Discovered',
-                    onTap: () =>
-                        context.go('/quests/${activeQuest!.id}/complete'),
+                    label: 'View Details',
+                    onTap: () => context.go('/artifacts/$artifactId'),
                   ),
                   const SizedBox(height: 14),
+                  _ArtifactSecondaryAction(
+                    label: 'Scan Another',
+                    onTap: () => context.go('/scan'),
+                  ),
                 ],
-                _ArtifactPrimaryAction(
-                  label: 'View Details',
-                  onTap: () => context.go('/artifacts/$artifactId'),
-                ),
-                const SizedBox(height: 14),
-                _ArtifactSecondaryAction(
-                  label: 'Scan Another',
-                  onTap: () => context.go('/scan'),
-                ),
               ],
             ),
           );
@@ -141,26 +207,37 @@ class ScanArtifactScreen extends ConsumerWidget {
 }
 
 class _ArtifactSuccessBanner extends StatelessWidget {
-  const _ArtifactSuccessBanner({required this.title});
+  const _ArtifactSuccessBanner({
+    required this.title,
+    this.isCheckpoint = false,
+  });
 
   final String title;
+  final bool isCheckpoint;
 
   @override
   Widget build(BuildContext context) {
+    final color = isCheckpoint ? AppColors.brand : AppColors.success;
+    final icon = isCheckpoint
+        ? Icons.flag_rounded
+        : Icons.check_circle_rounded;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
       decoration: BoxDecoration(
-        color: AppColors.success.withValues(alpha: 0.12),
+        color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(20),
+        border: isCheckpoint
+            ? Border.all(color: color.withValues(alpha: 0.4), width: 1.5)
+            : null,
       ),
       child: Row(
         children: [
-          const Icon(Icons.check_circle_rounded, color: AppColors.success),
+          Icon(icon, color: color),
           const SizedBox(width: 12),
           Text(
             title,
             style: AppText.button.copyWith(
-              color: AppColors.success,
+              color: color,
               fontSize: 16,
               fontWeight: FontWeight.w700,
             ),

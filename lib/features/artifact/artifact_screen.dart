@@ -10,6 +10,7 @@ import '../../widgets/audio_player_card.dart';
 import '../../widgets/bottom_nav_bar.dart';
 import '../../widgets/floating_scaffold.dart';
 import '../../widgets/info_chip.dart';
+import '../quest/widgets/mission_guide_card.dart';
 import 'widgets/artifact_hero.dart';
 import 'widgets/artifact_meta_row.dart';
 import 'widgets/expandable_section.dart';
@@ -17,13 +18,30 @@ import 'widgets/related_artifacts_strip.dart';
 
 const _fallbackArtifactAudioAsset = 'audio/bigbang.mp3';
 
-class ArtifactScreen extends ConsumerWidget {
+class ArtifactScreen extends ConsumerStatefulWidget {
   const ArtifactScreen({super.key, required this.artifactId});
 
   final String artifactId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ArtifactScreen> createState() => _ArtifactScreenState();
+}
+
+class _ArtifactScreenState extends ConsumerState<ArtifactScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Visiting an artifact's detail screen counts as discovering it.
+    // markArtifactVisited is idempotent and also bumps active quest progress.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(markArtifactVisitedActionProvider)(widget.artifactId);
+    });
+  }
+
+  String get artifactId => widget.artifactId;
+
+  @override
+  Widget build(BuildContext context) {
     final artifactAsync = ref.watch(artifactByIdProvider(artifactId));
 
     return FloatingScaffold(
@@ -67,6 +85,8 @@ class _ArtifactContent extends ConsumerWidget {
                   color: const Color(0xFF2C2F33),
                 ),
               ),
+              const SizedBox(height: 16),
+              const MissionGuideCard(),
               const SizedBox(height: 16),
               Wrap(
                 spacing: 8,

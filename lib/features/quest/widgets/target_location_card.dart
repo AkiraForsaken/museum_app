@@ -72,18 +72,25 @@ class TargetLocationCard extends StatelessWidget {
                 InkWell(
                   onTap: onScanTap,
                   child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(
-                        Icons.qr_code_scanner_rounded,
-                        size: 12,
-                        color: AppColors.brand,
+                      const Padding(
+                        padding: EdgeInsets.only(top: 2),
+                        child: Icon(
+                          Icons.qr_code_scanner_rounded,
+                          size: 12,
+                          color: AppColors.brand,
+                        ),
                       ),
                       const SizedBox(width: 4),
-                      Text(
-                        entryHint,
-                        style: AppText.eyebrow.copyWith(
-                          fontSize: 10,
-                          letterSpacing: 0,
+                      Expanded(
+                        child: Text(
+                          entryHint,
+                          style: AppText.eyebrow.copyWith(
+                            fontSize: 10,
+                            letterSpacing: 0,
+                          ),
+                          softWrap: true,
                         ),
                       ),
                     ],

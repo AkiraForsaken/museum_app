@@ -56,7 +56,7 @@ void main() {
                   title: 'Overview of the Room',
                   eyebrow: 'Featured Section',
                 ),
-                AudioPlayerCard(),
+                AudioPlayerCard(assetPath: 'audio/universe&stars.mp3'),
                 TipCard(
                   body:
                       'Look through the eyepiece at exactly 2 PM to see the '

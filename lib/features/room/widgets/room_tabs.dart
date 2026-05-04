@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../../models/room.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_text_styles.dart';
+import '../../../widgets/tip_card.dart';
 
-enum RoomTab { info, video, slides, artifacts, audio }
+enum RoomTab { info, audio, video, slides, artifacts }
 
 class RoomTabs extends StatelessWidget {
   const RoomTabs({
@@ -95,43 +97,91 @@ class RoomTabs extends StatelessWidget {
   }
 }
 
-class TabContentPlaceholder extends StatelessWidget {
-  const TabContentPlaceholder({super.key, required this.tab});
+class ComingSoonTabContent extends StatelessWidget {
+  const ComingSoonTabContent({super.key, required this.tab});
 
   final RoomTab tab;
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceAlt,
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: Text(
-        '${_labelFor(tab)}: Coming soon',
-        style: AppText.secondary.copyWith(
-          fontSize: 14,
-          color: AppColors.inkSoft,
-        ),
-      ),
-    );
-  }
-
-  String _labelFor(RoomTab tab) {
+  String get _label {
     switch (tab) {
-      case RoomTab.info:
-        return 'Info';
       case RoomTab.audio:
         return 'Audio';
       case RoomTab.video:
         return 'Video';
       case RoomTab.slides:
         return 'Slides';
+      case RoomTab.info:
       case RoomTab.artifacts:
-        return 'Artifacts';
+        return '';
     }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceAlt,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.construction_rounded,
+                color: AppColors.brand,
+                size: 22,
+              ),
+              const SizedBox(width: 10),
+              Text(
+                '$_label · Develop soon',
+                style: AppText.subheader.copyWith(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 16,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'This experience is on the roadmap. Check back in a future release.',
+            style: AppText.body.copyWith(
+              color: AppColors.inkSoft,
+              fontSize: 14,
+              height: 1.55,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class InfoTabContent extends StatelessWidget {
+  const InfoTabContent({super.key, required this.room});
+
+  final Room room;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          room.overview,
+          style: AppText.body.copyWith(
+            color: AppColors.inkSoft,
+            fontSize: 16,
+            height: 1.625,
+          ),
+        ),
+        const SizedBox(height: 16),
+        TipCard(body: room.explorerTip),
+      ],
+    );
   }
 }
 

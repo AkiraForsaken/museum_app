@@ -12,7 +12,7 @@
 .svn/
 .swiftpm/
 migrate_working_dir/
-
+!spec.md
 # IntelliJ related
 *.iml
 *.ipr

@@ -10,7 +10,7 @@ import '../../theme/app_text_styles.dart';
 import '../../widgets/audio_player_card.dart';
 import '../../widgets/bottom_nav_bar.dart';
 import '../../widgets/floating_scaffold.dart';
-import '../../widgets/tip_card.dart';
+import '../quest/widgets/mission_guide_card.dart';
 import 'widgets/featured_artifacts_strip.dart';
 import 'widgets/room_hero.dart';
 import 'widgets/room_tabs.dart';
@@ -26,6 +26,14 @@ class RoomScreen extends ConsumerStatefulWidget {
 
 class _RoomScreenState extends ConsumerState<RoomScreen> {
   RoomTab _selectedTab = RoomTab.artifacts;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(markRoomVisitedActionProvider)(widget.roomId);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -96,6 +104,8 @@ class _RoomContent extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Column(
                 children: [
+                  const MissionGuideCard(),
+                  const SizedBox(height: 12),
                   AudioPlayerCard(assetPath: _roomAudioAsset(room.id)),
                   const SizedBox(height: 12),
                   _CompleteRoomQuestButton(roomId: room.id),
@@ -151,54 +161,19 @@ class _RoomContent extends ConsumerWidget {
   }
 
   Widget _buildTabContent(BuildContext context) {
-    if (selectedTab != RoomTab.artifacts) {
-      return TabContentPlaceholder(tab: selectedTab);
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 4,
-              height: 32,
-              decoration: BoxDecoration(
-                color: AppColors.brand,
-                borderRadius: BorderRadius.circular(999),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                'Overview of the\nRoom',
-                style: AppText.subheader.copyWith(
-                  fontWeight: FontWeight.w700,
-                  height: 1.4,
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        Text(
-          room.overview,
-          style: AppText.body.copyWith(
-            color: AppColors.inkSoft,
-            fontSize: 16,
-            height: 1.625,
-          ),
-        ),
-        const SizedBox(height: 32),
-        FeaturedArtifactsStrip(
+    switch (selectedTab) {
+      case RoomTab.info:
+        return InfoTabContent(room: room);
+      case RoomTab.artifacts:
+        return FeaturedArtifactsStrip(
           artifacts: artifacts,
           onArtifactTap: (artifactId) => context.push('/artifacts/$artifactId'),
-        ),
-        const SizedBox(height: 24),
-        TipCard(body: room.explorerTip),
-      ],
-    );
+        );
+      case RoomTab.audio:
+      case RoomTab.video:
+      case RoomTab.slides:
+        return ComingSoonTabContent(tab: selectedTab);
+    }
   }
 }
 
@@ -225,10 +200,15 @@ class _CompleteRoomQuestButton extends ConsumerWidget {
     final activeQuest = ref
         .watch(activeQuestProvider)
         .maybeWhen(data: (quest) => quest, orElse: () => null);
+    // Show "Complete Mission" only when this room is the active quest's target
+    // AND every artifact in the room has already been visited (progress=1.0).
+    // Visiting the room alone is no longer enough — the user must scan all
+    // artifacts via the Artifact screen / scan-artifact landing.
     final shouldShow =
         activeQuest != null &&
         activeQuest.targetRoomId == roomId &&
-        activeQuest.targetArtifactId == null;
+        activeQuest.targetArtifactId == null &&
+        activeQuest.progress >= 1.0;
 
     if (!shouldShow) return const SizedBox.shrink();
 

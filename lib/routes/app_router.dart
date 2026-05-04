@@ -38,13 +38,16 @@ final router = GoRouter(
 
     if (!loggedIn && !isAuthRoute && !isPublicRoute) return '/login';
     if (loggedIn && isAuthRoute) return '/home';
-    if (loc == '/select-mode') return '/home';
     return null;
   },
   routes: [
     GoRoute(path: '/', builder: (context, state) => const SplashScreen()),
     GoRoute(
       path: '/home',
+      builder: (context, state) => const SelectionModeScreen(),
+    ),
+    GoRoute(
+      path: '/select-mode',
       builder: (context, state) => const SelectionModeScreen(),
     ),
     GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),

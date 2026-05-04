@@ -9,6 +9,7 @@ import '../../theme/app_text_styles.dart';
 import '../../widgets/bottom_nav_bar.dart';
 import '../../widgets/floating_scaffold.dart';
 import 'widgets/hints_bottom_sheet.dart';
+import 'widgets/mission_guide_card.dart';
 import 'widgets/quest_chapter_card.dart';
 import 'widgets/reward_summary_card.dart';
 import 'widgets/storyline_card.dart';
@@ -63,6 +64,99 @@ class _QuestContentState extends ConsumerState<_QuestContent> {
     } finally {
       if (mounted) setState(() => _starting = false);
     }
+  }
+
+  void _continueMission() => context.push('/scan');
+
+  void _completeMission() =>
+      context.push('/quests/${widget.quest.id}/complete');
+
+  Widget _buildMissionButton(Quest quest) {
+    final isComplete =
+        quest.status == QuestStatus.inProgress && quest.progress >= 1.0;
+    final isContinue =
+        quest.status == QuestStatus.inProgress && quest.progress < 1.0;
+    final isDone = quest.status == QuestStatus.completed;
+
+    if (isDone) {
+      return SizedBox(
+        width: double.infinity,
+        child: OutlinedButton(
+          onPressed: null,
+          style: OutlinedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(999),
+            ),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.check_circle_rounded, size: 18),
+              const SizedBox(width: 8),
+              Text(
+                'Mission Completed',
+                style: AppText.subheader.copyWith(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    final Color bg = isComplete ? AppColors.success : AppColors.brand;
+    final IconData icon = isComplete
+        ? Icons.flag_rounded
+        : (isContinue ? Icons.navigation_rounded : Icons.play_arrow_rounded);
+    final String label = isComplete
+        ? 'Complete Mission'
+        : (isContinue ? 'Continue Mission' : 'Start Mission');
+    final VoidCallback onTap = isComplete
+        ? _completeMission
+        : (isContinue ? _continueMission : _startMission);
+
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: _starting ? null : onTap,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: bg,
+          foregroundColor: AppColors.surface,
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(999),
+          ),
+          elevation: 0,
+        ),
+        child: _starting
+            ? const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: AppColors.surface,
+                ),
+              )
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(icon, size: 18),
+                  const SizedBox(width: 8),
+                  Text(
+                    label,
+                    style: AppText.subheader.copyWith(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.surface,
+                    ),
+                  ),
+                ],
+              ),
+      ),
+    );
   }
 
   @override
@@ -138,6 +232,8 @@ class _QuestContentState extends ConsumerState<_QuestContent> {
               onScanTap: () => context.push('/scan'),
             ),
             const SizedBox(height: 12),
+            const MissionGuideCard(),
+            const SizedBox(height: 12),
             RewardSummaryCard(
               points: quest.rewardPoints,
               badgeCount: quest.rewardBadgeIds.isEmpty
@@ -145,45 +241,7 @@ class _QuestContentState extends ConsumerState<_QuestContent> {
                   : quest.rewardBadgeIds.length,
             ),
             const SizedBox(height: 28),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: _starting ? null : _startMission,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.brand,
-                  foregroundColor: AppColors.surface,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  elevation: 0,
-                ),
-                child: _starting
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: AppColors.surface,
-                        ),
-                      )
-                    : Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(Icons.play_arrow_rounded, size: 18),
-                          const SizedBox(width: 8),
-                          Text(
-                            'Start Mission',
-                            style: AppText.subheader.copyWith(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.surface,
-                            ),
-                          ),
-                        ],
-                      ),
-              ),
-            ),
+            _buildMissionButton(quest),
             const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,

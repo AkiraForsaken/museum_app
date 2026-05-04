@@ -7,7 +7,6 @@ import '../../models/quest_completion.dart';
 import '../../providers/museum_providers.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
-import '../../widgets/bottom_nav_bar.dart';
 import '../../widgets/floating_scaffold.dart';
 import '../../widgets/tip_card.dart';
 import 'widgets/badge_reveal.dart';
@@ -72,7 +71,7 @@ class _TaskSummaryScreenState extends ConsumerState<TaskSummaryScreen> {
   @override
   Widget build(BuildContext context) {
     return FloatingScaffold(
-      activeTab: NavTab.scan,
+      activeTab: null,
       backgroundColor: AppColors.surface,
       body: FutureBuilder<QuestCompletion>(
         future: _future,
