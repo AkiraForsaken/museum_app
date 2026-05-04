@@ -15,6 +15,8 @@ import 'widgets/artifact_meta_row.dart';
 import 'widgets/expandable_section.dart';
 import 'widgets/related_artifacts_strip.dart';
 
+const _fallbackArtifactAudioAsset = 'audio/bigbang.mp3';
+
 class ArtifactScreen extends ConsumerWidget {
   const ArtifactScreen({super.key, required this.artifactId});
 
@@ -86,7 +88,10 @@ class _ArtifactContent extends ConsumerWidget {
                 materials: artifact.materials,
               ),
               const SizedBox(height: 32),
-              AudioPlayerCard(fallbackDuration: artifact.audioDuration),
+              AudioPlayerCard(
+                assetPath: _resolveArtifactAudioAsset(artifact),
+                fallbackDuration: artifact.audioDuration,
+              ),
               const SizedBox(height: 32),
               ExpandableSection(
                 title: 'Artifact Description',
@@ -267,5 +272,56 @@ class _ErrorState extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+String _resolveArtifactAudioAsset(Artifact artifact) {
+  final mappedById = _artifactAudioAssetById[artifact.id];
+  if (mappedById != null) {
+    return mappedById;
+  }
+
+  final audioUrl = artifact.audioUrl;
+  if (audioUrl.startsWith('audio/')) {
+    return _normalizeArtifactAudioAssetPath(audioUrl);
+  }
+  if (audioUrl.startsWith('assets/audio/')) {
+    return _normalizeArtifactAudioAssetPath(audioUrl.substring('assets/'.length));
+  }
+  switch (artifact.roomId) {
+    case 'room-universe-stars':
+      return 'audio/universe&stars.mp3';
+    case 'room-royal-academy-archives':
+      return 'audio/royalacademy.mp3';
+    case 'room-big-bang':
+      return 'audio/bigbang.mp3';
+  }
+  return _fallbackArtifactAudioAsset;
+}
+
+const Map<String, String> _artifactAudioAssetById = {
+  'artifact-galilean-telescope': 'audio/universe&stars.mp3',
+  'artifact-solar-system-model': 'audio/universe&stars.mp3',
+  'artifact-brass-compass': 'audio/royalacademy.mp3',
+  'artifact-marine-chronometer': 'audio/royalacademy.mp3',
+  'artifact-astrolabe': 'audio/bigbang.mp3',
+};
+
+String _normalizeArtifactAudioAssetPath(String path) {
+  final normalized = path.trim().replaceAll('\\', '/');
+  final fileName = normalized.split('/').last.toLowerCase();
+
+  switch (fileName) {
+    case 'universe & stars.mp3':
+    case 'universeandstars.mp3':
+    case 'universe&stars.mp3':
+      return 'audio/universe&stars.mp3';
+    case 'royal academy.mp3':
+    case 'royalacademy.mp3':
+      return 'audio/royalacademy.mp3';
+    case 'bigbang.mp3':
+      return 'audio/bigbang.mp3';
+    default:
+      return normalized;
   }
 }

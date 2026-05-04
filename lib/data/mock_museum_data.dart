@@ -114,7 +114,7 @@ class MockMuseumData {
       tags: const ['ASTRONOMY', '17TH CENTURY'],
       origin: 'Italy',
       materials: 'Wood, Leather, Glass',
-      audioUrl: 'https://example.com/audio/galilean-telescope.mp3',
+      audioUrl: 'audio/universe&stars.mp3',
       audioDuration: const Duration(minutes: 2, seconds: 40),
       description:
           'A reproduction inspired by Galileo\'s early refracting telescope, '
@@ -134,7 +134,7 @@ class MockMuseumData {
       tags: const ['ASTRONOMY', '18TH CENTURY'],
       origin: 'England',
       materials: 'Brass, Painted Wood',
-      audioUrl: 'https://example.com/audio/solar-system-model.mp3',
+      audioUrl: 'audio/universe&stars.mp3',
       audioDuration: const Duration(minutes: 3, seconds: 10),
       description:
           'An orrery-style teaching model used to explain orbital motion, '
@@ -153,7 +153,7 @@ class MockMuseumData {
       tags: const ['SCIENCE & NAVIGATION', '18TH CENTURY'],
       origin: 'Italy',
       materials: 'Brass, Glass',
-      audioUrl: 'https://example.com/audio/maritime-brass-compass.mp3',
+      audioUrl: 'audio/royalacademy.mp3',
       audioDuration: const Duration(minutes: 3, seconds: 45),
       description:
           'This meticulously crafted brass compass features a hand-engraved '
@@ -177,7 +177,7 @@ class MockMuseumData {
       tags: const ['NAVIGATION', 'EARLY MODERN ERA'],
       origin: 'Ottoman Empire',
       materials: 'Brass',
-      audioUrl: 'https://example.com/audio/astrolabe.mp3',
+      audioUrl: 'audio/bigbang.mp3',
       audioDuration: const Duration(minutes: 2, seconds: 55),
       description:
           'A precision instrument used to map the altitude of stars and the '
@@ -200,7 +200,7 @@ class MockMuseumData {
       tags: const ['HOROLOGY', '18TH CENTURY'],
       origin: 'Britain',
       materials: 'Brass, Steel, Glass',
-      audioUrl: 'https://example.com/audio/marine-chronometer.mp3',
+      audioUrl: 'audio/royalacademy.mp3',
       audioDuration: const Duration(minutes: 4, seconds: 5),
       description:
           'A shipboard timekeeper designed to remain stable at sea, allowing '

@@ -96,7 +96,7 @@ class _RoomContent extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Column(
                 children: [
-                  const AudioPlayerCard(),
+                  AudioPlayerCard(assetPath: _roomAudioAsset(room.id)),
                   const SizedBox(height: 12),
                   _CompleteRoomQuestButton(roomId: room.id),
                   const SizedBox(height: 12),
@@ -199,6 +199,19 @@ class _RoomContent extends ConsumerWidget {
         TipCard(body: room.explorerTip),
       ],
     );
+  }
+}
+
+String _roomAudioAsset(String roomId) {
+  switch (roomId) {
+    case 'room-universe-stars':
+      return 'audio/universe&stars.mp3';
+    case 'room-royal-academy-archives':
+      return 'audio/royalacademy.mp3';
+    case 'room-big-bang':
+      return 'audio/bigbang.mp3';
+    default:
+      return 'audio/bigbang.mp3';
   }
 }
 

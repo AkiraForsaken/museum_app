@@ -1,14 +1,19 @@
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-const _defaultAssetPath = 'audio/bigbang.mp3';
+const defaultAudioAssetPath = 'audio/bigbang.mp3';
 
 class AudioGuideService {
   final AudioPlayer player = AudioPlayer();
 
   String? _currentAsset;
 
-  Future<void> toggle([String assetPath = _defaultAssetPath]) async {
+  Future<void> toggle(String assetPath) async {
+    if (assetPath.trim().isEmpty) {
+      return;
+    }
+    debugPrint('[AudioGuideService] toggle asset: $assetPath');
     if (_currentAsset != assetPath) {
       await player.stop();
       _currentAsset = assetPath;

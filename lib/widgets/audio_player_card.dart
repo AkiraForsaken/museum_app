@@ -9,10 +9,12 @@ import '../theme/app_text_styles.dart';
 class AudioPlayerCard extends ConsumerStatefulWidget {
   const AudioPlayerCard({
     super.key,
+    required this.assetPath,
     this.label = 'Audio Guide',
     this.fallbackDuration = const Duration(minutes: 3, seconds: 45),
   });
 
+  final String assetPath;
   final String label;
 
   /// Shown only until the player reports the real total duration.
@@ -80,7 +82,9 @@ class _AudioPlayerCardState extends ConsumerState<AudioPlayerCard> {
                 shape: const CircleBorder(),
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
-                  onTap: () => ref.read(audioGuideServiceProvider).toggle(),
+                  onTap: () => ref
+                    .read(audioGuideServiceProvider)
+                    .toggle(widget.assetPath),
                   customBorder: const CircleBorder(),
                   child: SizedBox(
                     width: 40,
